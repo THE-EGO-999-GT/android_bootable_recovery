@@ -1,20 +1,26 @@
 <?xml version="1.0"?>
-
 <language>
 	<display>Deutsch</display>
-
 	<resources>
 		<!-- Font overrides - only change these if your language requires special characters -->
-		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
-		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
-		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
+		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
 		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
-
 		<!-- Partition display names -->
 		<string name="system">System</string>
 		<string name="system_image">System-Image</string>
+		<string name="system_ext">System-ext</string>
+		<string name="system_ext_image">System_ext-Image</string>
+		<string name="product">Product</string>
+		<string name="product_image">Product-Image</string>
 		<string name="vendor">Vendor</string>
 		<string name="vendor_image">Vendor-Image</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Cust-Image</string>
+		<string name="modem_image">Modem-Image</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Persist-Image</string>
 		<string name="boot">Boot</string>
 		<string name="recovery">Recovery</string>
 		<string name="cache">Cache</string>
@@ -119,17 +125,6 @@
 		<string name="rebooting">Neustart...</string>
 		<string name="swipe_reboot">Neustart bestätigen</string>
 		<string name="swipe_reboot_s">Neustart</string>
-		<string name="reboot_install_app_hdr">TWRP App installieren?</string>
-		<string name="reboot_install_app1">Soll die offizielle TWRP App installiert werden?</string>
-		<string name="reboot_install_app2">Die App kann nach neuen TWRP-Versionen suchen.</string>
-		<string name="reboot_install_app_prompt_install">Fragen, ob TWRP App installiert werden soll</string>
-		<string name="reboot_install_app_system">Als System-App installieren</string>
-		<string name="reboot_installing_app">Installiere App...</string>
-		<string name="swipe_to_install_app">TWRP App installieren</string>
-		<string name="uninstall_twrp_system_app">Deinstalliere TWRP App vom System</string>
-		<string name="uninstall_twrp_system_app_confirm">TWRP App vom System deinstallieren?</string>
-		<string name="uninstalling_twrp_system_app">Deinstalliere TWRP App vom System...</string>
-		<string name="uninstall_twrp_system_app_complete">Deinstallationder TWRP App vom System abgeschlossen</string>
 		<string name="swipe_flash">Installation bestätigen</string>
 		<string name="confirm_action">Aktion bestätigen</string>
 		<string name="back_cancel">Zurück-Taste drücken, um den Vorgang abzubrechen.</string>
@@ -168,8 +163,7 @@
 		<string name="format_data_wtc2">Sicherungen und Medien. Endgültig!</string>
 		<string name="format_data_undo">Dies kann nicht rückgängig gemacht werden.</string>
 		<string name="format_data_complete">Formatierung der Daten-Partition abgeschlossen</string>
-		<!-- Translator note: the word "yes" must remain English! -->
-		<string name="yes_continue">"yes" eingeben um fortzufahren. Zurück drücken um abzubrechen.</string>
+		<string name="yes_continue">eingeben um fortzufahren: yes</string>
 		<string name="part_opt_hdr">Optionen für %tw_partition_name%-Partition</string>
 		<string name="sel_act_hdr">Aktion auswählen</string>
 		<string name="file_sys_opt">Dateisystem-Optionen</string>
@@ -397,6 +391,7 @@
 		<string name="language_hdr">Sprache</string>
 		<string name="terminal_btn">Terminal</string>
 		<string name="reload_theme_btn">Theme neu laden</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">TWRP injizieren</string>
 		<string name="inject_twrp_confirm">TWRP wieder injizieren?</string>
 		<string name="injecting_twrp">TWRP wird wieder injiziert...</string>
@@ -416,6 +411,19 @@
 		<string name="partitioning_sd">Partitioniere SD-Karte...</string>
 		<string name="partitioning_sd2">Dies wird einige Minuten dauern.</string>
 		<string name="part_sd_complete">Partitionierung abgeschlossen</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_restore_btn">Orginale Boot-Partition wiederherstellen</string>
+		<string name="dumlock_restore_confirm">Orginales Image der Boot-Partition wiederherstellen?</string>
+		<string name="dumlock_restoring">Stelle originale Boot-Partition wieder her...</string>
+		<string name="dumlock_restore_complete">Wiederherstellen der orginalen Boot-Partition abgeschlossen</string>
+		<string name="dumlock_reflash_btn">Recovery erneut einspielen</string>
+		<string name="dumlock_reflash_confirm">Recovery in Boot-Partition einspielen?</string>
+		<string name="dumlock_reflashing">Spiele Recovery in Boot-Partition ein...</string>
+		<string name="dumlock_reflash_complete">Einspielen der Recovery in die Boot-Partition abgeschlossen</string>
+		<string name="dumlock_install_btn">HTC Dumlock installieren</string>
+		<string name="dumlock_install_confirm">HTC Dumlock Dateien ins ROM installieren?</string>
+		<string name="dumlock_installing">Installiere HTC Dumlock...</string>
+		<string name="dumlock_install_complete">HTC Dumlock Installation abgeschlossen</string>
 		<string name="swipe_to_unlock">Bildschirm entsperren</string>
 		<string name="swipe_unlock">Entsperren</string>
 		<string name="fm_hdr">Dateimanager</string>
@@ -671,6 +679,9 @@
 		<string name="digest_match" version="2">Digest stimmt überein</string>
 		<string name="pid_signal">Prozess {1} endete mit Meldung: {2}</string>
 		<string name="pid_error">Prozess {1} endete mit FEHLER: {2}</string>
+		<string name="install_dumlock">Installiere HTC Dumlock in System-Partition...</string>
+		<string name="dumlock_restore">Stelle originale Boot-Partition wieder her...</string>
+		<string name="dumlock_reflash">Recovery auf Boot-Partition einspielen...</string>
 		<string name="run_script">Führe {1}-Skript aus...</string>
 		<string name="rename_stock">Hersteller-Recovery in "/system" wurde umbenannt, damit das Hersteller-ROM TWRP nicht überschreibt.</string>
 		<string name="split_backup">Sicherungs-Datei wird in mehrere Archive aufgeteilt...</string>
@@ -712,7 +723,9 @@
 		<string name="include_kernel_log">Zusätzlich Kernel-Log kopieren</string>
 		<string name="sha2_chk">SHA2 als Hash-Algorithmus verwenden</string>
 		<string name="unable_set_boot_slot">Fehler während Wechsel zu Slot {1}</string>
+		<string name="unmount_super_install">Aushängen der Super-Partition vor der Installation einer ZIP-Datei.</string>
 		<string name="unmount_sys_install">Aushängen der System-Partition vor der Installation einer ZIP-Datei.</string>
+		<string name="unmount_super">Aushängen der Super-Partiton...</string>
 		<string name="unmount_system">Aushängen der System-Partiton...</string>
 		<string name="unmount_system_err">Aushängen der System-Partition fehlgeschlagen</string>
 		<string name="flash_ab_inactive">Einspielen des A/B ZIPs auf den inaktiven Slot: {1}</string>

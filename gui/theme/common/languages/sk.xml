@@ -8,11 +8,19 @@
 		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="90" />
 		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="90" />
 		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
-
 		<string name="system">Systém</string>
-		<string name="system_image">Image systému</string>
-		<string name="vendor">Dodávateľ</string>
-		<string name="vendor_image">Logo dodávateľa</string>
+		<string name="system_image">Image Systém</string>
+		<string name="system_ext">System_EXT</string>
+		<string name="system_ext_image">Image System_EXT</string>
+		<string name="product">Product</string>
+		<string name="product_image">Image Product</string>
+		<string name="vendor">Vendor</string>
+		<string name="vendor_image">Image Vendor</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Image Cust</string>
+		<string name="modem_image">Image Modem</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Image Persist</string>
 		<string name="boot">Boot</string>
 		<string name="recovery">Recovery</string>
 		<string name="cache">Cache</string>
@@ -144,7 +152,7 @@
 		<string name="format_data_wtc2">zálohy a hudbu. Tento proces je nezvratný.</string>
 		<string name="format_data_undo">Toto je nezvratné.</string>
 		<string name="format_data_complete">Formátovanie Data je hotové</string>
-		<string name="yes_continue">Napíšte \"yes\" pre pokračovanie. Stlačte naspäť pre zrušenie.</string>
+		<string name="yes_continue">Napíšte pre pokračovanie: yes</string>
 		<string name="part_opt_hdr">Možnosti pre: %tw_partition_name%</string>
 		<string name="sel_act_hdr">Vyberte akciu</string>
 		<string name="file_sys_opt">Nastavenia súborového systému</string>
@@ -363,6 +371,7 @@
 		<string name="language_hdr">Jazyk</string>
 		<string name="terminal_btn">Terminál</string>
 		<string name="reload_theme_btn">Načítať tému</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">Vložiť TWRP</string>
 		<string name="inject_twrp_confirm">Znova vložiť TWRP?</string>
 		<string name="injecting_twrp">Vkladanie TWRP...</string>
@@ -382,6 +391,19 @@
 		<string name="partitioning_sd">Delenie SD karty...</string>
 		<string name="partitioning_sd2">Môže to trvať niekoľko minút.</string>
 		<string name="part_sd_complete">Rozdelenie kompletné</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_restore_btn">Obnoviť pôvodný boot.img</string>
+		<string name="dumlock_restore_confirm">Obnoviť pôvodný boot.img?</string>
+		<string name="dumlock_restoring">Obnovenie pôvodného boot.img...</string>
+		<string name="dumlock_restore_complete">Obnova pôvodného boot.img dokončená</string>
+		<string name="dumlock_reflash_btn">Prepísanie recovery</string>
+		<string name="dumlock_reflash_confirm">Prepísať recovery pri štarte?</string>
+		<string name="dumlock_reflashing">Prepísanie recovery pri štarte...</string>
+		<string name="dumlock_reflash_complete">Prepísanie recovery pri štarte dokončené</string>
+		<string name="dumlock_install_btn">Inštalovať HTC Dumlock</string>
+		<string name="dumlock_install_confirm">Inštalovať súbory HTC Dumlock do ROM?</string>
+		<string name="dumlock_installing">Inštalácia HTC Dumlock...</string>
+		<string name="dumlock_install_complete">Inštalácia HTC Dumlock dokončená</string>
 		<string name="swipe_to_unlock">Potiahnutím odomknúť</string>
 		<string name="swipe_unlock">   Odomknúť</string>
 		<string name="fm_hdr">Súborový manažér</string>
@@ -583,6 +605,9 @@
 		<string name="digest_match" version="2">Digest sa zhoduje</string>
 		<string name="pid_signal">Proces {1} skončil so signálom: {2}</string>
 		<string name="pid_error">Proces {1} skončil s CHYBOU: {2}</string>
+		<string name="install_dumlock">Inštalovanie HTC Dumlock do systému...</string>
+		<string name="dumlock_restore">Obnovenie pôvodného boot.img...</string>
+		<string name="dumlock_reflash">Zapisovanie recovery do boot.img...</string>
 		<string name="run_script">Beh skriptu {1}...</string>
 		<string name="rename_stock">Premenovaný originál recovery súbor v /system pre zabránenie prepísania TWRP originál ROM.</string>
 		<string name="split_backup">Rozdelenie zálohy do viacerých archívov...</string>

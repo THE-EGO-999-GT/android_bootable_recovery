@@ -1,19 +1,25 @@
 <?xml version="1.0"?>
-
 <language>
 	<display>Italiano</display>
-
 	<resources>
 		<!-- Font overrides - only change these if your language requires special characters -->
-		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
-		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
-		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
+		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
 		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
-
 		<!-- Partition display names -->
 		<string name="system">System</string>
 		<string name="system_image">Immagine System</string>
+		<string name="system_ext">System_EXT</string>
+		<string name="system_ext_image">Immagine System_EXT</string>
+		<string name="product">Product</string>
+		<string name="product_image">Immagine Product</string>
 		<string name="vendor">Vendor</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Immagine Cust</string>
+		<string name="modem_image">Immagine Modem</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Immagine Persist</string>
 		<string name="vendor_image">Immagine Vendor</string>
 		<string name="boot">Boot</string>
 		<string name="recovery">Recovery</string>
@@ -30,7 +36,6 @@
 		<string name="sdext">SD-EXT</string>
 		<string name="adopted_data">Data annessa</string>
 		<string name="adopted_storage">Archivio annesso</string>
-
 		<!-- GUI XML strings -->
 		<string name="twrp_header">Team Win Recovery Project</string>
 		<string name="twrp_watch_header">TWRP %tw_version%</string>
@@ -115,13 +120,6 @@
 		<string name="rebooting">Riavvio...</string>
 		<string name="swipe_reboot">Scorri per riavviare</string>
 		<string name="swipe_reboot_s">   Riavvia</string>
-		<string name="reboot_install_app_hdr">Installazione app di TWRP</string>
-		<string name="reboot_install_app1">Ti piacerebbe installare l'app ufficiale di TWRP?</string>
-		<string name="reboot_install_app2">L'app può verificare nuove versioni di TWRP.</string>
-		<string name="reboot_install_app_prompt_install">Chiedi di installare l'app TWRP se non è installata</string>
-		<string name="reboot_install_app_system">Installa come app di Sistema</string>
-		<string name="reboot_installing_app">Installazione dell'app...</string>
-		<string name="swipe_to_install_app">Scorri per installare l'app</string>
 		<string name="swipe_flash">Scorri per installare</string>
 		<string name="confirm_action">Conferma l'azione</string>
 		<string name="back_cancel">Premi indietro per annullare.</string>
@@ -160,7 +158,7 @@
 		<string name="format_data_undo">L'operazione è irreversibile.</string>
 		<string name="format_data_complete">Formattazione di Data completata</string>
 		<!-- Translator note: the word "yes" must remain English! -->
-		<string name="yes_continue">Scrivi yes per continuare.  Premi indietro per annullare.</string>
+		<string name="yes_continue">Scrivi per continuare: yes</string>
 		<string name="part_opt_hdr">Opzioni partizione per: %tw_partition_name%</string>
 		<string name="sel_act_hdr">Scegli azione</string>
 		<string name="file_sys_opt">Opzioni filesystem</string>
@@ -387,6 +385,7 @@
 		<string name="language_hdr">Lingua</string>
 		<string name="terminal_btn">Terminale</string>
 		<string name="reload_theme_btn">Ricarica tema</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">TWRP Inject</string>
 		<string name="inject_twrp_confirm">Eseguire nuovamente TWRP Inject?</string>
 		<string name="injecting_twrp">Esecuzione di TWRP Inject in corso...</string>
@@ -406,6 +405,19 @@
 		<string name="partitioning_sd">Partizionamento scheda SD in corso...</string>
 		<string name="partitioning_sd2">Ci vorranno un paio di minuti.</string>
 		<string name="part_sd_complete">Partizionamento completato</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_restore_btn">Ripristina Boot originale</string>
+		<string name="dumlock_restore_confirm">Ripristinare l'immagine di Boot originale?</string>
+		<string name="dumlock_restoring">Ripristino del Boot originale in corso...</string>
+		<string name="dumlock_restore_complete">Ripristino del Boot originale completato</string>
+		<string name="dumlock_reflash_btn">Reinstalla Recovery</string>
+		<string name="dumlock_reflash_confirm">Reinstallare la Recovery in Boot?</string>
+		<string name="dumlock_reflashing">Installazione Recovery in Boot in corso...</string>
+		<string name="dumlock_reflash_complete">Installazione della Recovery in Boot completata</string>
+		<string name="dumlock_install_btn">Installa HTC Dumlock</string>
+		<string name="dumlock_install_confirm">Installare i file di HTC Dumlock nella ROM?</string>
+		<string name="dumlock_installing">Installazione di HTC Dumlock in corso...</string>
+		<string name="dumlock_install_complete">Installazione di HTC Dumlock Install completata</string>
 		<string name="swipe_to_unlock">Scorri per sbloccare</string>
 		<string name="swipe_unlock">   Sblocca</string>
 		<string name="fm_hdr">File manager</string>
@@ -628,6 +640,9 @@
 		<string name="digest_match" version="2">L'Digest corrisponde</string>
 		<string name="pid_signal">Il processo {1} è terminato con segnale: {2}</string>
 		<string name="pid_error">Il processo {1} è terminato con ERRORE: {2}</string>
+		<string name="install_dumlock">Installazione di HTC Dumlock in System...</string>
+		<string name="dumlock_restore">Ripristino del Boot originale...</string>
+		<string name="dumlock_reflash">Reinstallazione della Recovery in Boot...</string>
 		<string name="run_script">Esecuzione dello script {1}...</string>
 		<string name="rename_stock">Il file della Recovery stock, in System, è stato rinominato per prevenire la sostituzione di TWRP da paete della ROM.</string>
 		<string name="split_backup">Divisione del backup in archivi multipli...</string>

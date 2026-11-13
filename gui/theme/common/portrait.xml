@@ -1,5 +1,8 @@
 <?xml version="1.0"?>
 <recovery>
+	<variables>
+		<variable name="brig_theme" value="brig_stock"/>
+	</variables>
 	<styles>
 		<style name="text_l">
 			<font resource="font_l" color="%text_color%"/>
@@ -141,7 +144,7 @@
 			<fastscroll linecolor="%fileselector_linecolor%" rectcolor="%accent_color%" w="%fastscroll_w%" linew="%fastscroll_linew%" rectw="%fastscroll_rectw%" recth="%fastscroll_recth%"/>
 			<separator color="%fileselector_linecolor%" height="%fileselector_separatorheight%"/>
 			<dimensions lineh="%slidervalue_lineh%" linepadding="%slidervalue_padding%" sliderw="%slidervalue_sliderw%" sliderh="%slidervalue_sliderh%"/>
-			<icon selected="handle" unselected="handle"/>
+			<icon selected="handle_s" unselected="handle_s"/>
 			<background color="%background_color%"/>
 			<font resource="font_m" spacing="%fileselector_spacing%" color="%text_color%" highlightcolor="%accent_color%"/>
 		</style>
@@ -197,8 +200,19 @@
 				<text>%tw_version%</text>
 			</text>
 
+			<image>
+				<image resource="main_button_settings"/>
+				<placement x="row11a_y" y="%fastscroll_recth%"/>
+			</image>
+
+			<button>
+				<placement x="row11a_y" y="%fastscroll_recth%"/>
+				<image resource="main_button_settings" highlightresource="main_button_settings_hl"/>
+				<action function="page">settings</action>
+			</button>
+
 			<button style="main_button">
-				<placement x="%indent%" y="%row2a_y%"/>
+				<placement x="%indent%" y="%row2_y%"/>
 				<text>{@install_btn=Install}</text>
 				<actions>
 					<action function="queueclear"/>
@@ -208,43 +222,55 @@
 			</button>
 
 			<button style="main_button">
-				<placement x="%center_x%" y="%row2a_y%"/>
+				<placement x="%center_x%" y="%row2_y%"/>
 				<text>{@wipe_btn=Wipe}</text>
 				<action function="page">wipe</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%indent%" y="%row8_y%"/>
+				<placement x="%indent%" y="%row6a_y%"/>
 				<text>{@backup_btn=Backup}</text>
 				<action function="page">backup</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%center_x%" y="%row8_y%"/>
+				<placement x="%center_x%" y="%row6a_y%"/>
 				<text>{@restore_btn=Restore}</text>
 				<action function="page">restore</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%indent%" y="%row13a_y%"/>
+				<placement x="%indent%" y="%row11_y%"/>
 				<text>{@mount_btn=Mount}</text>
 				<action function="page">mount</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%center_x%" y="%row13a_y%"/>
+				<placement x="%center_x%" y="%row11_y%"/>
+				<text>{@file_manager_btn=File Manager}</text>
+				<action function="page">filemanagerlist</action>
+			</button>
+
+			<button style="main_button">
+				<placement x="%indent%" y="%row15a_y%"/>
+				<text>{@terminal_btn=Terminal}</text>
+				<action function="page">terminalcommand</action>
+			</button>
+
+			<button style="main_button">
+				<placement x="%center_x%" y="%row15a_y%"/>
 				<text>{@settings_btn=Settings}</text>
 				<action function="page">settings</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%indent%" y="%row19_y%"/>
+				<placement x="%indent%" y="%row20_y%"/>
 				<text>{@advanced_btn=Advanced}</text>
 				<action function="page">advanced</action>
 			</button>
 
 			<button style="main_button">
-				<placement x="%center_x%" y="%row19_y%"/>
+				<placement x="%center_x%" y="%row20_y%"/>
 				<text>{@reboot_btn=Reboot}</text>
 				<action function="page">reboot</action>
 			</button>
@@ -405,7 +431,7 @@
 
 			<listbox style="options_listbox">
 				<placement x="%indent%" y="%row12_y%" w="%content_width%" h="%listbox_options_height%"/>
-				<icon selected="checkbox_true" unselected="checkbox_false"/>
+				<icon selected="switch_on" unselected="switch_off"/>
 				<listitem name="{@zip_sig_chk=Zip signature verification}">
 					<data variable="tw_signed_zip_verify"/>
 				</listitem>
@@ -415,8 +441,7 @@
 				<listitem name="{@auto_reflashtwrp_chk=Automatically Reflash TWRP after flashing a ROM}">
 					<conditions>
 						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_no_flash_current_twrp" var2="0"/>
-						<condition var1="tw_is_vendor_boot_header_v3" var2="0"/>
+						<condition var1="tw_has_repack_tools" var2="1"/>
 					</conditions>
 					<data variable="tw_auto_reflashtwrp"/>
 				</listitem>
@@ -600,7 +625,7 @@
 				<text>{@install_zip_hdr=Install Zip}</text>
 			</text>
 
-			<text style="text_m">
+			<text style="text_m_fail">
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
 				<text>{@install_reboot=Rebooting in %tw_sleep% second(s)}</text>
 			</text>
@@ -654,27 +679,27 @@
 			</text>
 
 			<text style="text_m_accent">
-				<placement x="%indent%" y="%row2_y%"/>
+				<placement x="%indent%" y="%row1_y%"/>
 				<text>{@folder=Folder:}</text>
 			</text>
 
 			<text style="text_m">
-				<placement x="%indent%" y="%row3_y%"/>
+				<placement x="%indent%" y="%row2_y%"/>
 				<text>%tw_zip_location%</text>
 			</text>
 
 			<text style="text_m_accent">
-				<placement x="%indent%" y="%row4a_y%"/>
+				<placement x="%indent%" y="%row3a_y%"/>
 				<text>{@file=File:}</text>
 			</text>
 
 			<text style="text_m">
-				<placement x="%indent%" y="%row5a_y%"/>
+				<placement x="%indent%" y="%row4a_y%"/>
 				<text>%tw_file%</text>
 			</text>
 
 			<partitionlist>
-				<placement x="%indent%" y="%row7_y%" w="%content_width%" h="%partitionlist_flashimage_height%"/>
+				<placement x="%indent%" y="%row6_y%" w="%content_width%" h="%partitionlist_flashimage_height%"/>
 				<icon selected="radio_true" unselected="radio_false"/>
 				<text>{@flash_image_select=Select Partition to Flash Image:}</text>
 				<data name="tw_flash_partition"/>
@@ -689,7 +714,7 @@
 				</conditions>
 				<placement x="%indent%" y="%row19a_y%" textplacement="6"/>
 				<text>{@flash_ab_both_slots=Flash to both slots}</text>
-				<image resource="checkbox_false"/>
+				<image resource="switch_off"/>
 				<action function="set">tw_flash_both_slots=1</action>
 			</button>
 
@@ -701,7 +726,7 @@
 				</conditions>
 				<placement x="%indent%" y="%row19a_y%" textplacement="6"/>
 				<text>{@flash_ab_both_slots=Flash to both slots}</text>
-				<image resource="checkbox_true"/>
+				<image resource="switch_on"/>
 				<action function="set">tw_flash_both_slots=0</action>
 			</button>
 
@@ -1241,8 +1266,13 @@
 			</text>
 
 			<text style="text_m">
-				<placement x="%center_x%" y="%row8_y%" placement="5"/>
-				<text>{@yes_continue=Type yes to continue.  Press back to cancel.}</text>
+				<placement x="%center_x%" y="%row6a_input_y%" placement="5"/>
+				<text>{@back_cancel=Press back button to cancel.}</text>
+			</text>
+
+			<text style="text_m">
+				<placement x="%center_x%" y="%row8a_y%" placement="5"/>
+				<text>{@yes_continue=Type to continue: yes}</text>
 			</text>
 
 			<input>
@@ -1670,22 +1700,22 @@
 			</button>
 
 			<text style="text_m_accent">
-				<placement x="%indent%" y="%row3a_y%"/>
+				<placement x="%indent%" y="%row2a_y%"/>
 				<text>{@name=Name:}</text>
 			</text>
 
 			<text style="text_m">
-				<placement x="%indent%" y="%row4a_y%"/>
+				<placement x="%indent%" y="%row3a_y%"/>
 				<text>%tw_backup_name%</text>
 			</text>
 
 			<fill color="%fileselector_linecolor%">
-				<placement x="%indent%" y="row5a_y" w="%content_width%" h="input_line_width"/>
+				<placement x="%indent%" y="row4a_y" w="%content_width%" h="input_line_width"/>
 			</fill>
 
 			<button>
 				<condition var1="tw_enable_adb_backup" op="!=" var2="1"/>
-				<placement x="indent" y="%row3a_y%" w="%content_width%" h="%navbar_height%"/>
+				<placement x="indent" y="%row2a_y%" w="%content_width%" h="%navbar_height%"/>
 				<fill color="%transparent%"/>
 				<actions>
 					<action function="set">tw_fileexists=0</action>
@@ -1694,7 +1724,7 @@
 			</button>
 
 			<partitionlist>
-				<placement x="%indent%" y="%row6_y%" w="%content_width%" h="%partitionlist_backup_height%"/>
+				<placement x="%indent%" y="%row5_y%" w="%content_width%" h="%partitionlist_backup_height%"/>
 				<text>{@sel_part_backup=Select Partitions to Backup:}</text>
 				<data name="tw_backup_list"/>
 				<listtype name="backup"/>
@@ -1712,10 +1742,9 @@
 
 			<button style="main_button_half_height">
 				<placement x="%center_x%" y="%row18a_y%"/>
-				<text>{@refresh_sizes_btn=Refresh Sizes}</text>
+				<text>{@backup_clear_btn=Clear selection}</text>
 				<actions>
-					<action function="refreshsizes"/>
-					<action function="page">backup</action>
+					<action function="set">tw_backup_list=</action>
 				</actions>
 			</button>
 
@@ -1831,18 +1860,21 @@
 				<placement x="%indent%" y="%row3a_y%"/>
 				<text>{@enable_backup_comp_chk=Enable compression}</text>
 				<data variable="tw_use_compression"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<checkbox>
 				<placement x="%indent%" y="%row5_y%"/>
 				<text>{@skip_digest_backup_chk=Skip Digest generation during backup}</text>
 				<data variable="tw_skip_digest_generate"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<checkbox>
 				<placement x="%indent%" y="%row6a_y%"/>
 				<text>{@disable_backup_space_chk=Disable free space check before backup}</text>
 				<data variable="tw_disable_free_space"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<text style="text_m">
@@ -2259,7 +2291,7 @@
 
 			<text style="text_m">
 				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>%tw_partition% Partition</text>
+				<text>{@backup_part_name=%tw_partition% Partition}</text>
 			</text>
 
 			<template name="console"/>
@@ -2605,21 +2637,21 @@
 			</text>
 
 			<text style="text_m_accent">
-				<placement x="%indent%" y="%row2_y%"/>
+				<placement x="%indent%" y="%row1_y%"/>
 				<text>{@name=Name:}</text>
 			</text>
 
 			<text style="text_m">
-				<placement x="%indent%" y="%row3_y%"/>
+				<placement x="%indent%" y="%row2_y%"/>
 				<text>%tw_restore_name%</text>
 			</text>
 
 			<fill color="%fileselector_linecolor%">
-				<placement x="%indent%" y="row4_y" w="%content_width%" h="input_line_width"/>
+				<placement x="%indent%" y="row3_y" w="%content_width%" h="input_line_width"/>
 			</fill>
 
 			<button>
-				<placement x="indent" y="%row2_y%" w="%content_width%" h="%navbar_height%"/>
+				<placement x="indent" y="%row1_y%" w="%content_width%" h="%navbar_height%"/>
 				<fill color="%transparent%"/>
 				<actions>
 					<action function="set">tw_backup_rename=%tw_restore_name%</action>
@@ -2629,7 +2661,7 @@
 			</button>
 
 			<partitionlist>
-				<placement x="%indent%" y="%row4a_y%" w="%content_width%" h="%partitionlist_backup_height%"/>
+				<placement x="%indent%" y="%row3a_y%" w="%content_width%" h="%partitionlist_backup_height%"/>
 				<text>{@restore_sel_part=Select Partitions to Restore:}</text>
 				<data name="tw_restore_list" selectedlist="tw_restore_selected"/>
 				<listtype name="restore"/>
@@ -2640,6 +2672,7 @@
 				<placement x="%indent%" y="%row17_y%"/>
 				<text>{@restore_enable_digest_chk=Enable Digest Verification of Backup Files}</text>
 				<data variable="tw_skip_digest_check"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<button style="main_button_half_height">
@@ -2812,22 +2845,20 @@
 			<button style="checkbox">
 				<conditions>
 					<condition var1="tw_mount_system_ro" op="=" var2="0"/>
-					<condition var1="tw_is_super" op="=" var2="0"/>
 				</conditions>
-				<placement x="%indent%" y="%row15a_y%" textplacement="6"/>
+				<placement x="%indent%" y="%row17_y%" textplacement="6"/>
 				<text>{@mount_sys_ro_chk=Mount system partition read-only}</text>
-				<image resource="checkbox_false"/>
+				<image resource="switch_off"/>
 				<action function="mountsystemtoggle">1</action>
 			</button>
 
 			<button style="checkbox">
 				<conditions>
 					<condition var1="tw_mount_system_ro" op="!=" var2="0"/>
-					<condition var1="tw_is_super" op="=" var2="0"/>
 				</conditions>
-				<placement x="%indent%" y="%row15a_y%" textplacement="6"/>
+				<placement x="%indent%" y="%row17_y%" textplacement="6"/>
 				<text>{@mount_sys_ro_chk=Mount system partition read-only}</text>
-				<image resource="checkbox_true"/>
+				<image resource="switch_on"/>
 				<actions>
 					<action function="set">tw_lifetime_writes=2</action>
 					<action function="page">system_readonly_check</action>
@@ -2976,12 +3007,11 @@
 				<text>{@reboot_hdr=Reboot}</text>
 			</text>
 
-			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row2a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
-
-				<listitem name="{@rb_system_btn=System}">
+			<button style="main_button">
 					<condition var1="tw_reboot_system" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row2_y%"/>
+				<text>{@rb_system_btn=System}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=system</action>
@@ -2992,11 +3022,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_poweroff_btn=Power Off}">
+				<button style="main_button">
 					<condition var1="tw_reboot_poweroff" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row2_y%"/>
+				<text>{@rb_poweroff_btn=Power Off}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=poweroff</action>
@@ -3007,11 +3039,13 @@
 						<action function="set">tw_slider_text={@swipe_power_off=Swipe to Power Off}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_recovery_btn=Recovery}">
+				<button style="main_button">
 					<condition var1="tw_reboot_recovery" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row6a_y%"/>
+				<text>{@rb_recovery_btn=Recovery}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=recovery</action>
@@ -3022,11 +3056,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_bootloader_btn=Bootloader}">
+				<button style="main_button">
 					<condition var1="tw_reboot_bootloader" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row6a_y%"/>
+				<text>{@rb_bootloader_btn=Bootloader}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=bootloader</action>
@@ -3037,26 +3073,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_download_btn=Download}">
-					<condition var1="tw_download_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=fastbootreboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=download</action>
-						<action function="set">tw_reboot_param=download</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@fastboot_button=Fastboot}">
+				<button style="main_button">
 					<condition var1="tw_fastboot_mode" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row11_y%"/>
+				<text>{@fastboot_button=Fastbootd}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=fastboot</action>
@@ -3067,11 +3090,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_edl_btn=EDL}">
+				<button style="main_button">
 					<condition var1="tw_edl_mode" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row11_y%"/>
+				<text>{@rb_edl_btn=Edl}</text>
+				<actions>
 						<action function="set">tw_back=fastbootreboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=edl</action>
@@ -3082,8 +3107,24 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">confirm_action</action>
 					</actions>
-				</listitem>
-			</listbox>
+				</button>
+
+				<button style="main_button">
+					<condition var1="tw_download_mode" var2="1"/>
+					<placement x="%indent%" y="%row15a_y%"/>
+				<text>{@rb_download_btn=Download}</text>
+				<actions>
+						<action function="set">tw_back=fastbootreboot</action>
+						<action function="set">tw_action=reboot</action>
+						<action function="set">tw_action_param=download</action>
+						<action function="set">tw_reboot_param=download</action>
+						<action function="set">tw_has_action2=0</action>
+						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
+						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
+						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</button>
 
 			<action>
 				<touch key="home"/>
@@ -3104,20 +3145,21 @@
 				<text>{@reboot_hdr=Reboot}</text>
 			</text>
 
-			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row2a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
-
-				<listitem name="{@rb_system_btn=System}">
+			<button style="main_button">
 					<condition var1="tw_reboot_system" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row2_y%"/>
+				<text>{@rb_system_btn=System}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="page">reboot_system_routine</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_poweroff_btn=Power Off}">
+				<button style="main_button">
 					<condition var1="tw_reboot_poweroff" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row2_y%"/>
+				<text>{@rb_poweroff_btn=Power Off}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=poweroff</action>
@@ -3130,11 +3172,13 @@
 						<action function="set">tw_slider_text={@swipe_power_off=Swipe to Power Off}</action>
 						<action function="page">rebootcheck</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_recovery_btn=Recovery}">
+				<button style="main_button">
 					<condition var1="tw_reboot_recovery" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row6a_y%"/>
+				<text>{@rb_recovery_btn=Recovery}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=recovery</action>
@@ -3147,11 +3191,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">rebootcheck</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_bootloader_btn=Bootloader}">
+				<button style="main_button">
 					<condition var1="tw_reboot_bootloader" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row6a_y%"/>
+				<text>{@rb_bootloader_btn=Bootloader}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=bootloader</action>
@@ -3164,28 +3210,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">rebootcheck</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_download_btn=Download}">
-					<condition var1="tw_download_mode" var2="1"/>
-					<actions>
-						<action function="set">tw_back=reboot</action>
-						<action function="set">tw_action=reboot</action>
-						<action function="set">tw_action_param=download</action>
-						<action function="set">tw_reboot_param=download</action>
-						<action function="set">tw_has_action2=0</action>
-						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
-						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
-						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
-						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
-						<action function="page">rebootcheck</action>
-					</actions>
-				</listitem>
-
-				<listitem name="{@fastboot_button=Fastboot}">
+				<button style="main_button">
 					<condition var1="tw_fastboot_mode" var2="1"/>
-					<actions>
+					<placement x="%indent%" y="%row11_y%"/>
+				<text>{@fastboot_button=Fastbootd}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=fastboot</action>
@@ -3198,11 +3229,13 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">rebootcheck</action>
 					</actions>
-				</listitem>
+				</button>
 
-				<listitem name="{@rb_edl_btn=EDL}">
+				<button style="main_button">
 					<condition var1="tw_edl_mode" var2="1"/>
-					<actions>
+					<placement x="%center_x%" y="%row11_y%"/>
+				<text>{@rb_edl_btn=EDL}</text>
+				<actions>
 						<action function="set">tw_back=reboot</action>
 						<action function="set">tw_action=reboot</action>
 						<action function="set">tw_action_param=edl</action>
@@ -3215,16 +3248,34 @@
 						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
 						<action function="page">rebootcheck</action>
 					</actions>
-				</listitem>
-			</listbox>
+				</button>
+
+				<button style="main_button">
+					<condition var1="tw_download_mode" var2="1"/>
+					<placement x="%indent%" y="%row15a_y%"/>
+				<text>{@rb_download_btn=Download}</text>
+				<actions>
+						<action function="set">tw_back=reboot</action>
+						<action function="set">tw_action=reboot</action>
+						<action function="set">tw_action_param=download</action>
+						<action function="set">tw_reboot_param=download</action>
+						<action function="set">tw_has_action2=0</action>
+						<action function="set">tw_text1={@no_os1=No OS Installed! Are you}</action>
+						<action function="set">tw_text2={@no_osrb=sure you wish to reboot?}</action>
+						<action function="set">tw_action_text1={@rebooting=Rebooting...}</action>
+						<action function="set">tw_complete_text1={@rebooting=Rebooting...}</action>
+						<action function="set">tw_slider_text={@swipe_reboot=Swipe to Reboot}</action>
+						<action function="page">rebootcheck</action>
+					</actions>
+				</button>
 
 			<text style="text_m">
 				<condition var1="tw_has_boot_slots" var2="1"/>
-				<placement x="%center_x%" y="%row17_y%" placement="5"/>
+				<placement x="%center_x%" y="%row15_y%" placement="5"/>
 				<text>{@current_boot_slot=Current Slot: %tw_active_slot%}</text>
 			</text>
 
-			<button style="main_button">
+			<button style="main_button_half_height">
 				<condition var1="tw_has_boot_slots" var2="1"/>
 				<placement x="%indent%" y="%row19_y%"/>
 				<text>{@boot_slot_a=Slot A}</text>
@@ -3240,7 +3291,7 @@
 				</actions>
 			</button>
 
-			<button style="main_button">
+			<button style="main_button_half_height">
 				<condition var1="tw_has_boot_slots" var2="1"/>
 				<placement x="%center_x%" y="%row19_y%"/>
 				<text>{@boot_slot_b=Slot B}</text>
@@ -3264,70 +3315,6 @@
 			<action>
 				<touch key="back"/>
 				<action function="page">main</action>
-			</action>
-		</page>
-
-		<page name="installapp">
-			<template name="page"/>
-
-			<text style="text_l">
-				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>%tw_appinstall_title%</text>
-			</text>
-
-			<text style="text_m">
-				<placement x="%col1_x_header%" y="%row4_header_y%"/>
-				<text>{@reboot_install_app_hdr=Install TWRP App}</text>
-			</text>
-
-			<text style="text_m_accent">
-				<placement x="%center_x%" y="%row2_y%" placement="5"/>
-				<text>{@reboot_install_app1=Would you like to install the Official TWRP App?}</text>
-			</text>
-
-			<text style="text_m_accent">
-				<placement x="%center_x%" y="%row3_y%" placement="5"/>
-				<text>{@reboot_install_app2=The app can check for new TWRP versions.}</text>
-			</text>
-
-			<checkbox>
-				<condition var1="tw_mount_system_ro" var2="0"/>
-				<placement x="%indent%" y="%row7_y%"/>
-				<text>{@reboot_install_app_system=Install as a System App}</text>
-				<data variable="tw_app_install_system"/>
-			</checkbox>
-
-			<button style="main_button_half_height">
-				<placement x="%indent%" y="%row16_y%"/>
-				<text>{@install_cancel=Do not Install}</text>
-				<action function="page">%tw_back%</action>
-			</button>
-
-			<slider>
-				<text>{@swipe_to_install_app=Swipe to Install TWRP App}</text>
-				<actions>
-					<action function="set">tw_action=installapp</action>
-					<action function="set">tw_action_text1={@reboot_installing_app=Installing App...}</action>
-					<action function="set">tw_action_text2=</action>
-					<action function="set">tw_complete_text1={@successful=Successful}</action>
-					<action function="page">action_page</action>
-				</actions>
-			</slider>
-
-			<action>
-				<touch key="home"/>
-				<actions>
-					<action function="set">tw_app_install_status=0</action>
-					<action function="page">main</action>
-				</actions>
-			</action>
-
-			<action>
-				<touch key="back"/>
-				<actions>
-					<action function="set">tw_app_install_status=0</action>
-					<action function="page">%tw_back%</action>
-				</actions>
 			</action>
 		</page>
 
@@ -3356,12 +3343,12 @@
 
 			<text style="text_m">
 				<placement x="%center_x%" y="%row6_y%" placement="5"/>
-				<text>{@sys_rop3=TWRP will be unable to prevent the stock ROM from}</text>
+				<text>{@sys_rop3=TWRP will be unable to prevent the}</text>
 			</text>
 
 			<text style="text_m">
 				<placement x="%center_x%" y="%row7_y%" placement="5"/>
-				<text>{@sys_rop4=replacing TWRP and will not offer to root your device.}</text>
+				<text>{@sys_rop4=stock ROM from replacing TWRP.}</text>
 			</text>
 
 			<text style="text_m_fail">
@@ -3379,6 +3366,7 @@
 				<placement x="%indent%" y="%row15_y%"/>
 				<text>{@sys_ro_never_show_chk=Never show this screen during boot again}</text>
 				<data variable="tw_never_show_system_ro_page"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<button style="main_button_half_height">
@@ -3398,7 +3386,7 @@
 			</button>
 
 			<slider>
-				<text>{@swipe_allow_mod=Swipe to Allow Modifications}</text>
+				<text>{@swipe_allow_mod=Allow Modifications}</text>
 				<actions>
 					<action function="mountsystemtoggle">0</action>
 					<action function="set">tw_page_done=1</action>
@@ -3427,8 +3415,8 @@
 			</fill>
 
 			<listbox style="scrolllist">
-				<placement x="%indent%" y="%row3a_y%" w="%content_width%" h="%listbox_settings_height%"/>
-				<icon selected="checkbox_true" unselected="checkbox_false"/>
+				<placement x="%indent%" y="%row3a_y%" w="%content_width%" h="%listbox_themes_height%"/>
+				<icon selected="switch_on" unselected="switch_off"/>
 				<listitem name="{@zip_sig_chk=Zip signature verification}">
 					<data variable="tw_signed_zip_verify"/>
 				</listitem>
@@ -3450,9 +3438,6 @@
 				<listitem name="{@skip_digest_zip_chk=Skip Digest check before installing zip}">
 					<data variable="tw_skip_digest_check_zip"/>
 				</listitem>
-				<listitem name="{@use24clock_chk=Use 24-hour clock}">
-					<data variable="tw_military_time"/>
-				</listitem>
 				<listitem name="{@rev_navbar_chk=Reversed navbar layout}">
 					<data variable="tw_samsung_navbar"/>
 				</listitem>
@@ -3467,14 +3452,23 @@
 					<condition var1="tw_no_sha2" var2="0"/>
 					<data variable="tw_use_sha2"/>
 				</listitem>
-				<listitem name="{@unmount_sys_install=Unmount System before installing a ZIP}">
-					<data variable="tw_unmount_system"/>
+				<listitem name="{@unmount_super_install=Unmount Super before installing a ZIP}">
+					<data variable="tw_unmount_super"/>
+				</listitem>
+				<listitem name="{@rm_addon_install=Remove addon.d before flash a ROM}">
+					<data variable="tw_rm_addon"/>
+				</listitem>
+				<listitem name="{@arep_auto=Prevent auto-install of stock Recovery}">
+					<condition var1="tw_has_boot_slots" var2="0"/>
+					<data variable="tw_arep_auto"/>
+				</listitem>
+				<listitem name="{@dm_avb_auto=Auto disable AVB2.0 after flash a ROM}">
+					<data variable="tw_dm_avb_auto"/>
 				</listitem>
 				<listitem name="{@auto_reflashtwrp_chk=Automatically Reflash TWRP after flashing a ROM}">
 					<conditions>
 						<condition var1="tw_has_boot_slots" var2="1"/>
-						<condition var1="tw_no_flash_current_twrp" var2="0"/>
-						<condition var1="tw_is_vendor_boot_header_v3" var2="0"/>
+						<condition var1="tw_has_repack_tools" var2="1"/>
 					</conditions>
 					<data variable="tw_auto_reflashtwrp"/>
 				</listitem>
@@ -3499,6 +3493,86 @@
 				<touch key="back"/>
 				<action function="page">main</action>
 			</action>
+		</page>
+
+		<page name="change_theme">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@change_theme=Change Theme}</text>
+			</text>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">advanced</action>
+			</action>
+
+			<listbox>
+				<placement x="%indent%" y="%row1_y%" w="%content_width%" h="%listbox_themes_height%"/>
+				<text>{@sel_theme=Select Theme:}</text>
+				<data name="brig_theme"/>
+				<listitem name="{@th_stock=Default}">brig_stock</listitem>
+				<listitem name="{@th_white=White}">brig_white</listitem>
+				<listitem name="{@th_black=Black}">brig_black</listitem>
+			</listbox>
+
+			<button style="main_button_half_height">
+				<placement x="%indent%" y="%row18a_y%"/>
+				<text>{@reload_theme_btn=Reload Theme}</text>
+				<action function="reload"/>
+			</button>
+
+			<slider>
+ 				<text>{@th_confirm=Apply Theme}</text>
+				<actions>
+					<action function="page">theme_changing</action>
+					<action function="cmd">
+					mkdir "/data/local/twrp";
+					mkdir "/data/media/0/TWRP/theme";
+					cp -r /tools/ui.zip "/data/media/0/TWRP/theme";
+					unzip -o "/data/media/0/TWRP/theme/ui.zip" -d "/data/local/twrp";
+					chmod 777 "/data/local/twrp/zip";
+					cp -r /data/local/twrp/themes/%brig_theme%/* "/data/local/twrp/";
+					cd "/data/local/twrp/";
+					./zip -0 -r "/data/media/0/TWRP/theme/ui.zip" *;
+					chown -R media_rw:media_rw "/data/media/0/TWRP/theme";
+					cd /;
+					rm -r "/data/local/twrp";
+					</action>
+					<action function="reload"/>
+					<action function="overlay"/>
+				</actions>
+			</slider>
+		</page>
+
+		<page name="theme_changing">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@th_cc0=Theme changing...}</text>
+			</text>
+
+			<text style="text_l">
+				<placement x="%center_x%" y="%row7_y%" placement="5"/>
+				<text>{@th_cc1=Your new theme will load}</text>
+			</text>
+
+			<text style="text_l">
+				<placement x="%center_x%" y="%row8_y%" placement="5"/>
+				<text>{@th_cc2=in few seconds...}</text>
+			</text>
+
+			<text style="text_l_accent">
+				<placement x="%center_x%" y="%row14_y%" placement="5"/>
+				<text>{@th_cc3=Hold on...}</text>
+			</text>
 		</page>
 
 		<page name="settings_timezone">
@@ -3545,53 +3619,42 @@
 				<listitem name="{@utcp7=(UTC +7) Bangkok, Hanoi, Jakarta}">THAIST-7;THAIDT</listitem>
 				<listitem name="{@utcp8=(UTC +8) Beijing, Singapore, Hong Kong}">TAIST-8;TAIDT</listitem>
 				<listitem name="{@utcp9=(UTC +9) Tokyo, Seoul, Yakutsk}">JST-9;JSTDT</listitem>
-				<listitem name="{@utcp10=(UTC +10) Eastern Australia, Guam}">EET-10;EETDT</listitem>
-				<listitem name="{@utcp11=(UTC +11) Vladivostok, Solomon Islands}">MET-11;METDT</listitem>
+				<listitem name="{@utcp10=(UTC +10) Vladivostok, Eastern Australia, Guam}">EET-10;EETDT</listitem>
+				<listitem name="{@utcp11=(UTC +11) Solomon Islands}">MET-11;METDT</listitem>
 				<listitem name="{@utcp12=(UTC +12) Auckland, Wellington, Fiji}">NZST-12;NZDT</listitem>
 			</listbox>
 
 			<text style="text_m_accent">
-				<placement x="%indent%" y="%row15a_y%"/>
+				<placement x="%indent%" y="%row14_y%"/>
 				<text>{@sel_tz_offset=Select Offset (usually 0): %tw_time_zone_guioffset%}</text>
 			</text>
 
-			<button style="button_quarter_width">
-				<placement x="%indent%" y="%row16a_y%"/>
-				<text>{@tz_offset_none=None}</text>
-				<action function="set">tw_time_zone_guioffset=0</action>
-			</button>
-
-			<button style="button_quarter_width">
-				<placement x="%btn4_col2_x%" y="%row16a_y%"/>
-				<text>{@tz_offset_15=15}</text>
-				<action function="set">tw_time_zone_guioffset=15</action>
-			</button>
-
-			<button style="button_quarter_width">
-				<placement x="%btn4_col3_x%" y="%row16a_y%"/>
-				<text>{@tz_offset_30=30}</text>
-				<action function="set">tw_time_zone_guioffset=30</action>
-			</button>
-
-			<button style="button_quarter_width">
-				<placement x="%btn4_col4_x%" y="%row16a_y%"/>
-				<text>{@tz_offset_45=45}</text>
-				<action function="set">tw_time_zone_guioffset=45</action>
-			</button>
+			<slidervalue>
+				<placement x="indent" y="%row14_y%" w="%content_width%"/>
+				<data variable="tw_time_zone_guioffset" min="0" max="59"/>
+			</slidervalue>
 
 			<checkbox>
-				<placement x="%indent%" y="%row18a_y%"/>
+				<placement x="%indent%" y="%row17_y%"/>
 				<font resource="font_m" color="%text_color%"/>
 				<text>{@use_dst_chk=Use daylight savings time (DST)}</text>
 				<data variable="tw_time_zone_guidst"/>
-				<image checked="checkbox_true" unchecked="checkbox_false"/>
+				<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<text color="%text_color%">
 				<font resource="font_m"/>
-				<placement x="%indent%" y="%row20_y%"/>
+				<placement x="%indent%" y="%row18a_y%"/>
 				<text>{@curr_tz=Current Time Zone: %tw_time_zone%}</text>
 			</text>
+
+			<checkbox>
+				<placement x="%indent%" y="%row20_y%"/>
+				<font resource="font_m" color="%text_color%"/>
+				<text>{@use24clock_chk=Use 24-hour clock}</text>
+				<data variable="tw_military_time"/>
+				<image checked="switch_on" unchecked="switch_off"/>
+			</checkbox>
 
 			<button>
 				<highlight color="%highlight_color%"/>
@@ -3638,7 +3701,7 @@
 				<condition var1="tw_screen_timeout_secs" op="=" var2="0"/>
 				<condition var1="tw_no_screen_timeout" op="!=" var2="1"/>
 				<text>{@enable_timeout_chk=Enable screen timeout}</text>
-				<image resource="checkbox_false"/>
+				<image resource="switch_off"/>
 				<action function="set">tw_screen_timeout_secs=60</action>
 			</button>
 
@@ -3648,7 +3711,7 @@
 				<condition var1="tw_screen_timeout_secs" op="!=" var2="0"/>
 				<condition var1="tw_no_screen_timeout" op="!=" var2="1"/>
 				<text>{@enable_timeout_chk=Enable screen timeout}</text>
-				<image resource="checkbox_true"/>
+				<image resource="switch_on"/>
 				<action function="set">tw_screen_timeout_secs=0</action>
 			</button>
 
@@ -3789,7 +3852,7 @@
 
 			<text style="text_l">
 				<placement x="%col1_x_header%" y="%row3_header_y%"/>
-				<text>{@copying_log=Copy Logs to SD Card}</text>
+				<text>{@copying_log=Copy Logs}</text>
 			</text>
 
 			<checkbox>
@@ -3797,20 +3860,31 @@
 				<placement x="%indent%" y="%row4_y%"/>
 				<text>{@include_logcat=Include Logcat}</text>
 				<data variable="tw_include_logcat" value="1"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<checkbox>
 				<placement x="%indent%" y="%row6_y%"/>
 				<text>{@include_kernel_log=Include Kernel Log}</text>
 				<data variable="tw_include_kernel_log" value="1"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
+			<button style="main_button_half_height">
+				<placement x="%indent%" y="%row18a_y%"/>
+				<text>{@select_storage_btn=Select Storage}</text>
+				<actions>
+					<action function="set">tw_back=copylog</action>
+					<action function="overlay">select_storage</action>
+				</actions>
+			</button>
+
 			<slider>
-				<text>{@copying_log=Copy Logs to SD Card}</text>
+				<text>{@copying_log=Copy Logs}</text>
 				<actions>
 					<action function="set">tw_back=advanced</action>
 					<action function="set">tw_action=copylog</action>
-					<action function="set">tw_action_text1={@copying_log=Copy Logs to SD Card}</action>
+					<action function="set">tw_action_text1={@copying_log=Copy Logs}</action>
 					<action function="set">tw_complete_text1={@copy_log_complete=Logs Copy Completed}</action>
 					<action function="page">action_page</action>
 				</actions>
@@ -3837,33 +3911,38 @@
 				<text>{@advanced_hdr=Advanced}</text>
 			</text>
 
-			<button style="main_button">
-				<placement x="%indent%" y="%row2a_y%"/>
+			<button style="main_button_half_height">
+				<placement x="%indent%" y="%row1_y%"/>
 				<text>{@copy_log_btn=Copy Log}</text>
 				<action function="page">copylog</action>
 			</button>
 
-			<button style="main_button">
+			<button style="main_button_half_height">
 				<condition var1="tw_has_data_media" var2="1"/>
-				<placement x="%center_x%" y="%row2a_y%"/>
+				<placement x="%center_x%" y="%row1_y%"/>
 				<text>{@adb_sideload_btn=ADB Sideload}</text>
 				<action function="page">sideload</action>
 			</button>
 
-			<button style="main_button">
-				<placement x="%indent%" y="%row8_y%"/>
-				<text>{@terminal_btn=Terminal}</text>
-				<action function="page">terminalcommand</action>
+			<button style="main_button_half_height">
+				<placement x="%indent%" y="%row3a_y%"/>
+				<text>{@change_theme=Change Theme}</text>
+				<action function="page">change_theme</action>
 			</button>
 
-			<button style="main_button">
-				<placement x="%center_x%" y="%row8_y%"/>
-				<text>{@file_manager_btn=File Manager}</text>
-				<action function="page">filemanagerlist</action>
+			<button style="main_button_half_height">
+				<placement x="%center_x%" y="%row3a_y%"/>
+				<text>{@fix_context_btn=Fix Contexts}</text>
+				<condition var1="tw_has_data_media" var2="1"/>
+				<action function="page">fixcontexts</action>
 			</button>
+
+			<fill color="%accent_color%">
+				<placement x="%indent%" y="%row6a_input_y%" w="%content_width%" h="input_line_width"/>
+			</fill>
 
 			<listbox style="advanced_listbox">
-				<placement x="%indent%" y="%row13a_y%" w="%content_width%" h="%listbox_advanced_height%"/>
+				<placement x="%indent%" y="%row7_y%" w="%content_width%" h="%listbox_advanced_height%"/>
 				<listitem name="{@change_twrp_folder_btn=Change TWRP folder}">
 					<condition var1="tw_is_decrypted" var2="1"/>
 					<action function="page">changeTwrpFolder</action>
@@ -3878,9 +3957,6 @@
 						<action function="page">decrypt_users</action>
 					</actions>
 				</listitem>
-				<listitem name="{@reload_theme_btn=Reload Theme}">
-					<action function="reload"/>
-				</listitem>
 				<listitem name="{@part_sd_btn=Partition SD Card}">
 					<condition var1="tw_allow_partition_sdcard" var2="1"/>
 					<actions>
@@ -3888,18 +3964,62 @@
 						<action function="page">partsdcardsel</action>
 					</actions>
 				</listitem>
-				<listitem name="{@fix_context_btn=Fix Contexts}">
-					<condition var1="tw_has_data_media" var2="1"/>
-					<action function="page">fixcontexts</action>
-				</listitem>
-				<listitem name="{@inject_twrp_btn=Inject TWRP}">
-					<condition var1="tw_has_injecttwrp" var2="1"/>
+				<listitem name="{@arep_btn=Prevent replacing TWRP}">
 					<actions>
 						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=reinjecttwrp</action>
-						<action function="set">tw_text1={@inject_twrp_confirm=Re-Inject TWRP?}</action>
-						<action function="set">tw_action_text1={@injecting_twrp=Re-Injecting TWRP...}</action>
-						<action function="set">tw_complete_text1={@inject_twrp_complete=TWRP Injection Complete}</action>
+						<action function="set">tw_action=anti_replace</action>
+						<action function="set">tw_text1={@arep_text=Prevent replacing the TWRP with MI-Recovery}</action>
+						<action function="set">tw_text2={@arep_text2=Must be applied on the official MIUI}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@magisk_tls=Magisk tools}">
+					<actions>
+						<action function="page">magisk</action>
+					</actions>
+				</listitem>
+				<listitem name="{@super_tls=Tools for Super}">
+					<actions>
+						<action function="page">super</action>
+					</actions>
+				</listitem>
+				<listitem name="{@dm_avb_btn=Disable AVB2.0}">
+					<actions>
+						<action function="set">tw_back=advanced</action>
+						<action function="set">tw_action=disable_avb</action>
+						<action function="set">tw_text1={@dm_avb_text1=Remove avb-verity protection.}</action>
+						<action function="set">tw_text2={@dm_avb_text2=If you do not disable avb-verity,}</action>
+						<action function="set">tw_text3={@dm_avb_text3=the system will not boot.}</action>
+						<action function="set">tw_text4={@dm_avb_text4=Do you want to start now?}</action>
+						<action function="set">tw_action_text1={@dm_avb_action=Disabling AVB2.0...}</action>
+						<action function="set">tw_complete_text1={@dm_avb_complete=AVB2.0 disabled}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@gpfix_btn=GooglePay Fix}">
+					<actions>
+						<action function="set">tw_back=advanced</action>
+						<action function="set">tw_path_tools=/tools/gpfix.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@gpfix_text1=Apply Google Pay fix?}</action>
+						<action function="set">tw_text2={@gpfix_text2=If you can't connect card to}</action>
+						<action function="set">tw_text3={@gpfix_text3=GPay this fix maybe can help you.}</action>
+						<action function="set">tw_text4={@gpfix_text4=You need to Hide Google Pay in Magisk.}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@rmcrypt_btn=Disable Forced Encryption}">
+					<actions>
+						<action function="set">tw_back=advanced</action>
+						<action function="set">tw_path_tools=/tools/rmcrypt.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@rmcrypt_text1=Disable Forced Encryption?}</action>
+						<action function="set">tw_text2={@rmcrypt_text2=ROM must be in RW.}</action>
+						<action function="set">tw_text3={@rmcrypt_text3=Back up your data.}</action>
+						<action function="set">tw_text4={@rmcrypt_text4=All your data will be erased!}</action>
 						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
 						<action function="page">confirm_action</action>
 					</actions>
@@ -3908,7 +4028,6 @@
 					<conditions>
 						<condition var1="tw_has_boot_slots" var2="1"/>
 						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_include_install_recovery_ramdisk" var2="1"/>
 					</conditions>
 					<actions>
 						<action function="set">tw_repack_kernel=0</action>
@@ -3919,8 +4038,6 @@
 					<conditions>
 						<condition var1="tw_has_boot_slots" var2="1"/>
 						<condition var1="tw_has_repack_tools" var2="1"/>
-						<condition var1="tw_no_flash_current_twrp" var2="0"/>
-						<condition var1="tw_is_vendor_boot_header_v3" var2="0"/>
 					</conditions>
 					<actions>
 						<action function="set">tw_repack_kernel=0</action>
@@ -3959,26 +4076,6 @@
 						<action function="page">confirm_action</action>
 					</actions>
 				</listitem>
-				<listitem name="{@reboot_install_app_hdr=Install TWRP App}">
-					<condition var1="tw_app_install_status" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_appinstall_title={@advanced_hdr=Advanced}</action>
-						<action function="page">installapp</action>
-					</actions>
-				</listitem>
-				<listitem name="{@uninstall_twrp_system_app=Uninstall TWRP App from System}">
-					<condition var1="tw_app_installed_in_system" var2="1"/>
-					<actions>
-						<action function="set">tw_back=advanced</action>
-						<action function="set">tw_action=uninstalltwrpsystemapp</action>
-						<action function="set">tw_text1={@uninstall_twrp_system_app_confirm=Uninstall TWRP App from System?}</action>
-						<action function="set">tw_action_text1={@uninstalling_twrp_system_app=Uninstalling TWRP App from System...}</action>
-						<action function="set">tw_complete_text1={@uninstall_twrp_system_app_complete=Uninstall TWRP App from System Complete}</action>
-						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
-						<action function="page">confirm_action</action>
-					</actions>
-				</listitem>
 				<listitem name="{@unmap_super_devices=Unmap Super Devices}">
 					<condition var1="tw_is_super" op="=" var2="1"/>
 					<actions>
@@ -4013,6 +4110,258 @@
 			<action>
 				<touch key="back"/>
 				<action function="page">main</action>
+			</action>
+		</page>
+
+		<page name="magisk">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@magisk_tls=Magisk tools}</text>
+			</text>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row1a_y%"/>
+				<text>{@magisk_hdr=Magisk (Root and Unroot)}</text>
+			</text>
+
+			<fill color="%accent_color%">
+				<placement x="%indent%" y="%row2a_y%" w="%content_width%" h="input_line_width"/>
+			</fill>
+
+			<listbox style="advanced_listbox">
+				<placement x="%indent%" y="%row3_y%" w="%content_width%" h="%partitionlist_storage_height%"/>
+				<listitem name="{@magisk_btn=Install Magisk v23.0}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/addmag.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@magisk_text=Magisk will be installed.}</action>
+						<action function="set">tw_text4={@magisk_confirm=Install Magisk now?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@unroot_magisk_btn=Delete Magisk v23.0}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="cmd">
+						cp -r /tools/addmag.zip "/tools/uninstall.zip";
+						</action>
+						<action function="set">tw_path_tools=/tools/uninstall.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@unroot_magisk_text=Unroot Magisk will be launching.}</action>
+						<action function="set">tw_text4={@unroot_magisk_confirm=Delete Magisk now?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@magisk252_btn=Install Magisk v25.2}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/addmag252.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@magisk_text=Magisk will be installed.}</action>
+						<action function="set">tw_text4={@magisk_confirm=Install Magisk now?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@unroot_magisk252_btn=Delete Magisk v25.2}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="cmd">
+						cp -r /tools/addmag252.zip "/tools/uninstall.zip";
+						</action>
+						<action function="set">tw_path_tools=/tools/uninstall.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@unroot_magisk_text=Unroot Magisk will be launching.}</action>
+						<action function="set">tw_text4={@unroot_magisk_confirm=Delete Magisk now?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+			</listbox>
+
+			<fill color="%accent_color%">
+				<placement x="%indent%" y="%row10_y%" w="%content_width%" h="input_line_width"/>
+			</fill>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row10a_y%"/>
+				<text>{@modules_hdr=Modules for Magisk}</text>
+			</text>
+
+			<fill color="%accent_color%">
+				<placement x="%indent%" y="%row11a_y%" w="%content_width%" h="input_line_width"/>
+			</fill>
+
+			<listbox style="advanced_listbox">
+				<placement x="%indent%" y="%row12_y%" w="%content_width%" h="%partitionlist_storage_height%"/>
+				<listitem name="{@fe_mod_btn=Fake Encryption}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/fakeencryption.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@fe_mod_text1=Sets fake encryption flag}</action>
+						<action function="set">tw_text2={@sfn_text2=This fix will install the module for Magisk.}</action>
+						<action function="set">tw_text3={@sfn_text3=Magisk must already be installed on your device.}</action>
+						<action function="set">tw_text4={@sfn_text4=Reapply the module to remove it.}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@sfn_btn=SafetyNet Fix}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/safetynet.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@sfn_text1=Apply SafetyNet fix?}</action>
+						<action function="set">tw_text2={@sfn_text2=This fix will install the module for Magisk.}</action>
+						<action function="set">tw_text3={@sfn_text3=Magisk must already be installed on your device.}</action>
+						<action function="set">tw_text4={@sfn_text4=Reapply the module to remove it.}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+						</actions>
+				</listitem>
+				<listitem name="{@sfnz_btn=SafetyNet Zygisk Fix}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/safetynetzygisk.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@sfnz_text1=Apply SafetyNet Zygisk fix?}</action>
+						<action function="set">tw_text2={@sfn_text2=This fix will install the module for Magisk.}</action>
+						<action function="set">tw_text3={@sfn_text3=Magisk must already be installed on your device.}</action>
+						<action function="set">tw_text4={@sfn_text4=Reapply the module to remove it.}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+						</actions>
+				</listitem>
+				<listitem name="{@rmlmodule_btn=Remove last installed module}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/rmlmodule.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@rmlmodule_text1=Remove the last installed Magisk module.}</action>
+						<action function="set">tw_text2={@rmlmodule_text2=If you have problems after installing the module,}</action>
+						<action function="set">tw_text3={@rmlmodule_text3=you can remove it.}</action>
+						<action function="set">tw_text4={@rmlmodule_text4=Remove the last module?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@dlmodule_btn=Disable last installed module}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/dlmodule.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@dlmodule_text1=Remove the last installed Magisk module.}</action>
+						<action function="set">tw_text2={@dlmodule_text2=If you have problems after installing the module,}</action>
+						<action function="set">tw_text3={@dlmodule_text3=you can remove it.}</action>
+						<action function="set">tw_text4={@dlmodule_text4=Remove the last module?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@dmodule_btn=Disable All installed modules}">
+					<actions>
+						<action function="set">tw_back=magisk</action>
+						<action function="set">tw_path_tools=/tools/dmodules.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@dmodule_text1=This patch will disable all installed modules.}</action>
+						<action function="set">tw_text2={@dmodule_text2=If you have problems after installing the modules,}</action>
+						<action function="set">tw_text3={@dmodule_text3=you can disable them.}</action>
+						<action function="set">tw_text4={@dmodule_text4=Disable all modules?}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+			</listbox>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">advanced</action>
+			</action>
+		</page>
+
+		<page name="super">
+			<template name="page"/>
+
+			<text style="text_l">
+				<placement x="%col1_x_header%" y="%row3_header_y%"/>
+				<text>{@super_tls=Tools for Super}</text>
+			</text>
+
+			<listbox style="advanced_listbox">
+				<placement x="%indent%" y="%row1a_y%" w="%content_width%" h="%partitionlist_storage_height%"/>
+				<listitem name="{@makerw_btn=Convert ROM to RW}">
+					<actions>
+						<action function="set">tw_back=super</action>
+						<action function="set">tw_path_tools=/tools/makerw.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@makerw_text1=Make ROM to RW?}</action>
+						<action function="set">tw_text2={@makerw_text2=Once applied, you can modify\delete files}</action>
+						<action function="set">tw_text3={@makerw_text3=and folders in the system partitions.}</action>
+						<action function="set">tw_text4={@makerw_text4=Be careful!}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@makerw2_btn=Convert ROM to RW v2}">
+					<actions>
+						<action function="set">tw_back=super</action>
+						<action function="set">tw_path_tools=/tools/makerw2.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@makerw_text1=Make ROM to RW?}</action>
+						<action function="set">tw_text2={@makerw_text2=Once applied, you can modify\delete files}</action>
+						<action function="set">tw_text3={@makerw_text3=and folders in the system partitions.}</action>
+						<action function="set">tw_text4={@makerw_text4=Be careful!}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@mnt_btn=Remount Super partitions to RW}">
+					<actions>
+						<action function="set">tw_back=super</action>
+						<action function="set">tw_path_tools=/tools/mountrw.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@mnt_text1=Remount Super partitions to RW?}</action>
+						<action function="set">tw_text2={@mnt_text2=Once applied, you can modify}</action>
+						<action function="set">tw_text3={@mnt_text3=files and folders under Super.}</action>
+						<action function="set">tw_text4={@mnt_text4=The ROM should already be in RW!}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+				<listitem name="{@rmjnl_btn=Disable Journaling}">
+					<actions>
+						<action function="set">tw_back=super</action>
+						<action function="set">tw_path_tools=/tools/rmjournaling.zip</action>
+						<action function="set">tw_action=install_tools</action>
+						<action function="set">tw_text1={@rmjnl_text1=Run script disabling journaling?}</action>
+						<action function="set">tw_text2={@rmjnl_text2=This script will disable logging of system partitions.}</action>
+						<action function="set">tw_text3={@rmjnl_text3=Make a backup before use.}</action>
+						<action function="set">tw_text4={@makerw_text4=Be careful!}</action>
+						<action function="set">tw_slider_text={@swipe_to_confirm=Swipe to Confirm}</action>
+						<action function="page">confirm_action</action>
+					</actions>
+				</listitem>
+			</listbox>
+
+			<action>
+				<touch key="home"/>
+				<action function="page">main</action>
+			</action>
+
+			<action>
+				<touch key="back"/>
+				<action function="page">advanced</action>
 			</action>
 		</page>
 
@@ -4301,6 +4650,7 @@
 				<placement x="%indent%" y="%row7_y%"/>
 				<text>{@repack_backup_first=Back up existing image first}</text>
 				<data variable="tw_repack_backup_first"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<button style="main_button_half_height">
@@ -4334,7 +4684,139 @@
 		</page>
 
 		<page name="lock">
-			<background color="%semi_transparent%"/>
+			<background color="%background_color%"/>
+
+			<text color="%text_color%">
+				<font resource="font_m"/>
+				<placement x="%status_height%" y="%row1_header_y%"/>
+				<text>%tw_time%</text>
+			</text>
+
+			<image>
+				<image resource="temp"/>
+				<placement x="%row8_y%" y="%row2a_header_y%"/>
+			</image>
+			<text color="%text_color%">
+				<font resource="font_m"/>
+				<placement x="%tab5_centered_col4_x%" y="%row1_header_y%" />
+				<text>%tw_cpu_temp%°C</text>
+			</text>
+
+			<image>
+				<image resource="battery_0"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="0"/>
+					<condition var1="tw_battery" op="&lt;" var2="7"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_10"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="6"/>
+					<condition var1="tw_battery" op="&lt;" var2="16"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_20"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="15"/>
+					<condition var1="tw_battery" op="&lt;" var2="26"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_30"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="25"/>
+					<condition var1="tw_battery" op="&lt;" var2="36"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_40"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="35"/>
+					<condition var1="tw_battery" op="&lt;" var2="46"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_50"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="45"/>
+					<condition var1="tw_battery" op="&lt;" var2="56"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_60"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="55"/>
+					<condition var1="tw_battery" op="&lt;" var2="66"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_70"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="65"/>
+					<condition var1="tw_battery" op="&lt;" var2="76"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_80"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="75"/>
+					<condition var1="tw_battery" op="&lt;" var2="86"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_90"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="85"/>
+					<condition var1="tw_battery" op="&lt;" var2="96"/>
+				</conditions>
+			</image>
+
+			<image>
+				<image resource="battery_100"/>
+				<placement x="%bat1_y%" y="%row2a_header_y%"/>
+				<conditions>
+					<condition var1="tw_no_battery_percent" var2="0"/>
+					<condition var1="tw_battery" op="&gt;" var2="95"/>
+					<condition var1="tw_battery" op="&lt;" var2="101"/>
+				</conditions>
+			</image>
+
+			<text color="%text_color%">
+				<font resource="font_m"/>
+				<placement x="%content_width%" y="%row1_header_y%" placement="1"/>
+				<text>%tw_battery%</text>
+			</text>
 
 			<image>
 				<image resource="unlock_icon"/>
@@ -4400,7 +4882,7 @@
 
 			<action>
 				<touch key="back"/>
-				<action function="page">advanced</action>
+				<action function="page">main</action>
 			</action>
 
 			<action>
@@ -5283,7 +5765,7 @@
 				<touch key="back"/>
 				<actions>
 					<action function="set">tw_hide_kb=0</action>
-					<action function="page">advanced</action>
+					<action function="page">main</action>
 					<action function="changeterminal"/>
 				</actions>
 			</action>
@@ -5352,12 +5834,14 @@
 				<placement x="%indent%" y="%row2_y%"/>
 				<text>{@sideload_wipe_dalvik_chk=Wipe Dalvik Cache}</text>
 				<data variable="tw_wipe_dalvik"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<checkbox>
 				<placement x="%indent%" y="%row3a_y%"/>
 				<text>{@sideload_wipe_cache_chk=Wipe Cache}</text>
 				<data variable="tw_wipe_cache"/>
+			<image checked="switch_on" unchecked="switch_off"/>
 			</checkbox>
 
 			<slider>
@@ -5652,7 +6136,7 @@
 
 			<button style="main_button_half_height">
 				<placement x="%center_x%" y="%row21a_y%"/>
-				<text>{@decrypt_users=Decrypt Users}</text>
+				<text>{@decrypt_users_hdr=Decrypt Users}</text>
 				<action function="set">tw_crypto_password=</action>
 				<action function="set">tw_password_fail=0</action>
 				<action function="page">decrypt</action>

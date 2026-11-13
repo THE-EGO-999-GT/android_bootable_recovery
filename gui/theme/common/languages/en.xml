@@ -1,20 +1,27 @@
 <?xml version="1.0"?>
-
 <language>
+	<!-- Translated Modified by brigudav, 2020-2021 -->
 	<display>English</display>
-
 	<resources>
 		<!-- Font overrides - only change these if your language requires special characters -->
 		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
 		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
 		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="100" />
 		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
-
 		<!-- Partition display names -->
 		<string name="system">System</string>
 		<string name="system_image">System Image</string>
+		<string name="system_ext">System_EXT</string>
+		<string name="system_ext_image">System_EXT Image</string>
+		<string name="product">Product</string>
+		<string name="product_image">Product Image</string>
 		<string name="vendor">Vendor</string>
 		<string name="vendor_image">Vendor Image</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Cust Image</string>
+		<string name="modem_image">Modem Image</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Persist Image</string>
 		<string name="boot">Boot</string>
 		<string name="recovery">Recovery</string>
 		<string name="cache">Cache</string>
@@ -31,7 +38,6 @@
 		<string name="adopted_data">Adopted Data</string>
 		<string name="adopted_storage">Adopted Storage</string>
 		<string name="autostorage">Storage</string>
-
 		<!-- GUI XML strings -->
 		<string name="twrp_header">Team Win Recovery Project</string>
 		<string name="twrp_watch_header">TWRP %tw_version%</string>
@@ -50,7 +56,6 @@
 		<string name="tab_screen">SCREEN</string>
 		<string name="tab_vibration">VIBRATION</string>
 		<string name="tab_language">LANGUAGE</string>
-
 		<string name="install_btn">Install</string>
 		<string name="wipe_btn">Wipe</string>
 		<string name="backup_btn">Backup</string>
@@ -119,17 +124,6 @@
 		<string name="rebooting">Rebooting...</string>
 		<string name="swipe_reboot">Swipe to Reboot</string>
 		<string name="swipe_reboot_s">   Reboot</string>
-		<string name="reboot_install_app_hdr">Install TWRP App</string>
-		<string name="reboot_install_app1">Would you like to install the Official TWRP App?</string>
-		<string name="reboot_install_app2">The app can check for new TWRP versions.</string>
-		<string name="reboot_install_app_prompt_install">Prompt to install TWRP app if not installed</string>
-		<string name="reboot_install_app_system">Install as a System App</string>
-		<string name="reboot_installing_app">Installing App...</string>
-		<string name="swipe_to_install_app">Swipe to Install TWRP App</string>
-		<string name="uninstall_twrp_system_app">Uninstall TWRP App from System</string>
-		<string name="uninstall_twrp_system_app_confirm">Uninstall TWRP App from System?</string>
-		<string name="uninstalling_twrp_system_app">Uninstalling TWRP App from System...</string>
-		<string name="uninstall_twrp_system_app_complete">Uninstall TWRP App from System Complete</string>
 		<string name="swipe_flash">Swipe to confirm Flash</string>
 		<string name="confirm_action">Confirm Action</string>
 		<string name="back_cancel">Press back button to cancel.</string>
@@ -169,7 +163,7 @@
 		<string name="format_data_undo">This cannot be undone.</string>
 		<string name="format_data_complete">Data Format Complete</string>
 		<!-- Translator note: the word "yes" must remain English! -->
-		<string name="yes_continue">Type yes to continue.  Press back to cancel.</string>
+		<string name="yes_continue">Type to continue: yes</string>
 		<string name="part_opt_hdr">Partition Options for: %tw_partition_name%</string>
 		<string name="sel_act_hdr">Select Action</string>
 		<string name="file_sys_opt">File System Options</string>
@@ -301,16 +295,16 @@
 		<string name="sys_ro_keep">Keep System Read only?</string>
 		<string name="sys_rop1">TWRP can leave your system partition unmodified</string>
 		<string name="sys_rop2">to make it easier for you to take official updates.</string>
-		<string name="sys_rop3">TWRP will be unable to prevent the stock ROM from</string>
-		<string name="sys_rop4">replacing TWRP and will not offer to root your device.</string>
+		<string name="sys_rop3">TWRP will be unable to prevent the</string>
+		<string name="sys_rop4">stock ROM from replacing TWRP.</string>
 		<string name="sys_rop5">Installing zips or performing adb operations may still</string>
 		<string name="sys_rop6">modify the system partition.</string>
 		<string name="sys_rol1">TWRP can leave your system partition unmodified to make it easier for you to take official updates.</string>
-		<string name="sys_rol2">TWRP will be unable to prevent the stock ROM from replacing TWRP and will not offer to root your device.</string>
+		<string name="sys_rol2">TWRP will be unable to prevent the stock ROM from replacing TWRP.</string>
 		<string name="sys_rol3">Installing zips or performing adb operations may still modify the system partition.</string>
 		<string name="sys_ro_never_show_chk">Never show this screen during boot again</string>
 		<string name="sys_ro_keep_ro_btn">Keep Read Only</string>
-		<string name="swipe_allow_mod">Swipe to Allow Modifications</string>
+		<string name="swipe_allow_mod">Allow Modifications</string>
 		<string name="swipe_allow_mod_s">Allow Modifications</string>
 		<string name="settings_hdr">Settings</string>
 		<string name="settings_gen_hdr">General</string>
@@ -357,8 +351,8 @@
 		<string name="utcp7">(UTC +7) Bangkok, Hanoi, Jakarta</string>
 		<string name="utcp8">(UTC +8) Beijing, Singapore, Hong Kong</string>
 		<string name="utcp9">(UTC +9) Tokyo, Seoul, Yakutsk</string>
-		<string name="utcp10">(UTC +10) Eastern Australia, Guam</string>
-		<string name="utcp11">(UTC +11) Vladivostok, Solomon Islands</string>
+		<string name="utcp10">(UTC +10) Vladivostok, Eastern Australia, Guam</string>
+		<string name="utcp11">(UTC +11) Solomon Islands</string>
 		<string name="utcp12">(UTC +12) Auckland, Wellington, Fiji</string>
 		<string name="sel_tz_offset">Select Offset (usually 0): %tw_time_zone_guioffset%</string>
 		<string name="tz_offset_none">None</string>
@@ -389,8 +383,8 @@
 		<string name="sel_lang_btn">Select Language</string>
 		<string name="set_language_btn">Set Language</string>
 		<string name="advanced_hdr">Advanced</string>
-		<string name="copy_log_confirm">Copy Log to SD card?</string>
-		<string name="copying_log" version="2">Copying Logs to SD card...</string>
+		<string name="copy_log_confirm">Copy Log?</string>
+		<string name="copying_log" version="2">Copy Logs</string>
 		<string name="copy_log_complete" version="2">Logs Copy Complete</string>
 		<string name="fix_context_btn">Fix Contexts</string>
 		<string name="part_sd_btn">Partition SD card</string>
@@ -399,6 +393,7 @@
 		<string name="language_hdr">Language</string>
 		<string name="terminal_btn">Terminal</string>
 		<string name="reload_theme_btn">Reload Theme</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">Inject TWRP</string>
 		<string name="inject_twrp_confirm">Re-Inject TWRP?</string>
 		<string name="injecting_twrp">Re-Injecting TWRP...</string>
@@ -418,6 +413,19 @@
 		<string name="partitioning_sd">Partitioning SD card...</string>
 		<string name="partitioning_sd2">This will take a few minutes.</string>
 		<string name="part_sd_complete">Partitioning Complete</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_restore_btn">Restore Original Boot</string>
+		<string name="dumlock_restore_confirm">Restore original boot image?</string>
+		<string name="dumlock_restoring">Restoring Original Boot...</string>
+		<string name="dumlock_restore_complete">Restore Original Boot Complete</string>
+		<string name="dumlock_reflash_btn">Reflash Recovery</string>
+		<string name="dumlock_reflash_confirm">Reflash recovery to boot?</string>
+		<string name="dumlock_reflashing">Flashing recovery to boot...</string>
+		<string name="dumlock_reflash_complete">Recovery Flash to Boot Complete</string>
+		<string name="dumlock_install_btn">Install HTC Dumlock</string>
+		<string name="dumlock_install_confirm">Install HTC dumlock files to ROM?</string>
+		<string name="dumlock_installing">Installing HTC Dumlock...</string>
+		<string name="dumlock_install_complete">HTC Dumlock Install Complete</string>
 		<string name="swipe_to_unlock">Swipe to Unlock</string>
 		<string name="swipe_unlock">   Unlock</string>
 		<string name="fm_hdr">File Manager</string>
@@ -522,7 +530,6 @@
 		<string name="multiuser_warning2">Backup/restore operations may fail!</string>
 		<string name="multiuser_warning_accept">Continue Anyway</string>
 		<string name="multiuser_warning_hdr">Multiuser Warning</string>
-
 		<!-- Various console messages - these consist of user displayed messages, oftentimes errors -->
 		<string name="no_kernel_selinux">Kernel does not have support for reading SELinux contexts.</string>
 		<string name="full_selinux">Full SELinux support is present.</string>
@@ -686,6 +693,9 @@
 		<string name="digest_match" version="2">Digest matched</string>
 		<string name="pid_signal">{1} process ended with signal: {2}</string>
 		<string name="pid_error">{1} process ended with ERROR: {2}</string>
+		<string name="install_dumlock">Installing HTC Dumlock to system...</string>
+		<string name="dumlock_restore">Restoring original boot...</string>
+		<string name="dumlock_reflash">Reflashing recovery to boot...</string>
 		<string name="run_script">Running {1} script...</string>
 		<string name="rename_stock">Renamed stock recovery file in /system to prevent the stock ROM from replacing TWRP.</string>
 		<string name="split_backup">Breaking backup file into multiple archives...</string>
@@ -729,7 +739,9 @@
 		<string name="include_logcat">Include Logcat</string>
 		<string name="sha2_chk">Use SHA2 for hashing</string>
 		<string name="unable_set_boot_slot">Error changing bootloader boot slot to {1}</string>
+		<string name="unmount_super_install">Unmount Super before installing a ZIP</string>
 		<string name="unmount_sys_install">Unmount System before installing a ZIP</string>
+		<string name="unmount_super">Unmounting Super...</string>
 		<string name="unmount_system">Unmounting System...</string>
 		<string name="unmount_system_err">Failed unmounting System</string>
 		<string name="flash_ab_inactive">Flashing A/B zip to inactive slot: {1}</string>
@@ -737,11 +749,11 @@
 		<string name="flash_ab_both_slots">Flash to both slots</string>
 		<string name="ozip_decrypt_decryption">Starting Ozip Decryption...</string>
 		<string name="ozip_decrypt_finish">Ozip Decryption Finished!</string>
-		<string name="fastboot_button">Fastboot</string>
+		<string name="fastboot_button">Fastbootd</string>
 		<string name="enable_adb">Enable ADB</string>
 		<string name="enable_fastboot">Enable Fastboot</string>
 		<string name="fastboot_console_msg">Entered Fastboot mode...</string>
-		<string name="data_media_fbe_msg">TWRP will not recreate /data/media on an FBE device. Please reboot into your rom to create /data/media</string>
+		<string name="data_media_fbe_msg">TWRP will not recreate /data/media on an FBE device. Please reboot into your rom to create /data/media.</string>
 		<!-- Android Rescue Party trigger -->
 		<string name="rescue_party0">Android Rescue Party trigger! Possible solutions? Either:</string>
 		<string name="rescue_party1"> 1. Wipe caches, and/or</string>
@@ -776,5 +788,137 @@
 		<string name="restore_with_pattern1">Pattern is enabled</string>
 		<string name="restore_with_pattern2">Pattern should be disabled before restore</string>
 		<string name="reboot_after_restore">It is recommended to reboot Android once after first boot.</string>
+		<!-- Modified by brigudav -->
+		<string name="assert_failed_hint">An assert failed. Please check the output above for more details.</string>
+		<string name="backup_part_name">%tw_partition% Partition</string>
+		<string name="decrypt_users_hdr">Decrypt</string>
+		<string name="check_digest_after_backup">Check Digest After Backup</string>
+		<string name="backup_clear_btn">Clear selection</string>
+		<string name="change_theme">Change Theme</string>
+		<string name="sel_theme">Select Theme:</string>
+		<string name="th_stock">Default</string>
+		<string name="th_white">White</string>
+		<string name="th_black">Black</string>
+		<string name="th_confirm">Apply Theme</string>
+		<string name="th_cc0">Theme changing...</string>
+		<string name="th_cc1">Your new theme will load</string>
+		<string name="th_cc2">in few seconds...</string>
+		<string name="th_cc3">Hold on...</string>
+		<string name="magisk_tls">Magisk tools</string>
+		<string name="magisk_hdr">Magisk (Root and Unroot)</string>
+		<string name="modules_hdr">Modules for Magisk</string>
+		<string name="magisk_btn">Install Magisk v23.0</string>
+		<string name="magisk252_btn">Install Magisk v25.2</string>
+		<string name="magisk_text">Magisk will be installed.</string>
+		<string name="magisk_confirm">Install Magisk now?</string>
+		<string name="unroot_magisk_btn">Delete Magisk v23.0</string>
+		<string name="unroot_magisk252_btn">Delete Magisk v25.2</string>
+		<string name="unroot_magisk_text">Unroot Magisk will be launching.</string>
+		<string name="unroot_magisk_confirm">Delete Magisk now?</string>
+		<string name="dm_avb_btn">Disable AVB2.0</string>
+		<string name="dm_avb_text1">Remove AVB-verity protection.</string>
+		<string name="dm_avb_text2">If you do not disable AVB-verity,</string>
+		<string name="dm_avb_text3">the system will not boot.</string>
+		<string name="dm_avb_text4">Do you want to start now?</string>
+		<string name="dm_avb_action">Disabling AVB2.0...</string>
+		<string name="dm_avb_complete">Protection AVB2.0 disabled.</string>
+		<string name="dm_avb_success">Disable AVB2.0 '{1}' successfully.</string>
+		<string name="dm_avb_fail">Disable AVB2.0 '{1}' failed!</string>
+		<string name="dm_avb_auto">Auto disable AVB2.0 after flash a ROM</string>
+		<string name="gpfix_btn">GooglePay Fix</string>
+		<string name="gpfix_text1">Apply Google Pay fix?</string>
+		<string name="gpfix_text2">If you can't connect card to</string>
+		<string name="gpfix_text3">GooglePay this fix maybe can help you.</string>
+		<string name="gpfix_text4">You need to Hide Google Pay in Magisk.</string>
+		<string name="sfn_btn">SafetyNet Fix</string>
+		<string name="sfn_text1">Apply SafetyNet fix?</string>
+		<string name="sfn_text2">This fix will install the module for Magisk.</string>
+		<string name="sfn_text3">Magisk must already be installed on your device.</string>
+		<string name="sfn_text4">Reapply the module to remove it.</string>
+		<string name="sfnz_btn">SafetyNet Zygisk Fix</string>
+		<string name="sfnz_text1">Apply SafetyNet Zygisk fix?</string>
+		<string name="fe_mod_btn">Fake Encryption</string>
+		<string name="fe_mod_text1">Sets fake encryption flag</string>
+		<string name="rmcrypt_btn">Disable Forced Encryption</string>
+		<string name="rmcrypt_text1">Disable Forced Encryption?</string>
+		<string name="rmcrypt_text2">ROM must be in RW.</string>
+		<string name="rmcrypt_text3">Back up your data.</string>
+		<string name="rmcrypt_text4">All your data will be erased!</string>
+		<string name="super_tls">Tools for Super</string>
+		<string name="makerw_btn">Convert ROM to RW</string>
+		<string name="makerw2_btn">Convert ROM to RW v2</string>
+		<string name="makerw_text1">Make ROM to RW?</string>
+		<string name="makerw_text2">Once applied, you can modify\delete files</string>
+		<string name="makerw_text3">and folders in the system partitions.</string>
+		<string name="makerw_text4">Be careful!</string>
+		<string name="mnt_btn">Remount Super partitions to RW</string>
+		<string name="mnt_text1">Remount Super partitions to RW?</string>
+		<string name="mnt_text2">Once applied, you can modify</string>
+		<string name="mnt_text3">files and folders under Super.</string>
+		<string name="mnt_text4">The ROM should already be in RW!</string>
+		<string name="confirm_tool">Confirm the execution of the tool</string>
+		<string name="install_tool_count_hdr">Installation started</string>
+		<string name="install_tool_hdr">Install Tool</string>
+		<string name="free_avb">This boot isn't AVB protection.</string>
+		<string name="without_avb">This boot is without AVB protection.</string>
+		<string name="arep_btn">Prevent replacing TWRP</string>
+		<string name="arep_text">Prevent replacing the TWRP with MI-Recovery</string>
+		<string name="arep_text1">Run preventing TWRP replace...</string>
+		<string name="arep_text2">Must be applied on the official MIUI</string>
+		<string name="arep_com">TWRP replacement prevented.</string>
+		<string name="arep_auto">Prevent auto-install of stock Recovery</string>
+		<string name="arep_auto_success">Prevent auto-install of stock Recovery success!</string>
+		<string name="arep_auto_msg">Enabled prevention of auto-install of stock Recovery.</string>
+		<string name="rmjnl_btn">Disable Journaling</string>
+		<string name="rmjnl_text1">Run script disabling journaling?</string>
+		<string name="rmjnl_text2">This script will disable logging of system partitions.</string>
+		<string name="rmjnl_text3">Make a backup before use.</string>
+		<string name="rmlmodule_btn">Remove last installed module</string>
+		<string name="rmlmodule_text1">Remove the last installed Magisk module.</string>
+		<string name="rmlmodule_text2">If you have problems after installing the module,</string>
+		<string name="rmlmodule_text3">you can remove it.</string>
+		<string name="rmlmodule_text4">Remove the last module?</string>
+		<string name="dlmodule_btn">Disable last installed module</string>
+		<string name="dlmodule_text1">Disable the last installed Magisk module.</string>
+		<string name="dlmodule_text2">If you have problems after installing the module,</string>
+		<string name="dlmodule_text3">you can disable it.</string>
+		<string name="dlmodule_text4">Disable the last module?</string>
+		<string name="dmodule_btn">Disable All installed modules</string>
+		<string name="dmodule_text1">This patch will disable all installed modules.</string>
+		<string name="dmodule_text2">If you have problems after installing the modules,</string>
+		<string name="dmodule_text3">you can disable them.</string>
+		<string name="dmodule_text4">Disable all modules?</string>
+		<string name="unmount_super_install">Unmount Super before installing a ZIP</string>
+		<string name="unmount_super">Unmounting Super...</string>
+		<string name="unmount_super_err">Failed unmounting Super</string>
+		<string name="package">Package Cache</string>
+		<string name="package_cache_done">-- Package Cache Wipe Complete!</string>
+		<string name="package_wipe_err">Failed to wipe package</string>
+		<string name="rm_addon_install">Remove addon.d before flash a ROM</string>
+		<string name="rm_addon">Remove all survival scripts from addon.d...</string>
+		<!-- For TWRP 9.0 -->
+		<string name="fpturn_btn">Turn off\on FP</string>
+		<string name="fpturn_text">Turn off\on Fingerprint Reader.</string>
+		<string name="fpturn_confirm">To turn on the run again.</string>
+		<string name="fpdel_btn">Delete fingerprints</string>
+		<string name="fpdel_text">Del FP will be launching.</string>
+		<string name="fpdel_confirm">Delete all fingerprints?</string>
+		<string name="passrem_btn">Pin\Pass Remover</string>
+		<string name="passrem_text">Pin\Pass Remover will be launching.</string>
+		<string name="passrem_confirm">Do you remove password on system boot?</string>
+		<string name="reset_lockscreen_btn">Reset Lockscreen</string>
+		<string name="reset_lockscreen_hdr">Reset Lockscreen</string>
+		<string name="reset_lockscreen_note1">If you cannot pass Lockscreen security</string>
+		<string name="reset_lockscreen_note2">after backup restore you should do this.</string>
+		<string name="swipe_to_reset_lockscreen">Swipe to Reset Lockscreen</string>
+		<string name="resetting_lockscreen">Resetting Lockscreen...</string>
+		<string name="reset_lockscreen_complete">Reset Lockscreen Complete</string>
+ 		<string name="dm_verity_btn">Rm verity and forceencrypt</string>
+		<string name="dm_verity_text1">Remove verity protection and forceencrypt.</string>
+		<string name="dm_verity_text2">If you do not disable verity,</string>
+		<string name="dm_verity_text3">the system will not boot.</string>
+		<string name="dm_verity_text4">Do you want to start now?</string>
+		<string name="detected_miui">Detected MIUI ROM.</string>
+		<string name="vbmeta_fix">Fixed image vbmeta installed.</string>
 	</resources>
 </language>

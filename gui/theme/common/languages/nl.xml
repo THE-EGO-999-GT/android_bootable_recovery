@@ -3,15 +3,24 @@
 	<display>Nederlands</display>
 	<resources>
 		<!-- Font overrides - only change these if your language requires special characters -->
-		<resource filename="RobotoCondensed-Regular.ttf" name="font_l" scale="100" type="fontoverride"/>
-		<resource filename="RobotoCondensed-Regular.ttf" name="font_m" scale="100" type="fontoverride"/>
-		<resource filename="RobotoCondensed-Regular.ttf" name="font_s" scale="100" type="fontoverride"/>
-		<resource filename="DroidSansMono.ttf" name="fixed" scale="100" type="fontoverride"/>
+		<resource name="font_l" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="96" />
+		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
 		<!-- Partition display names -->
 		<string name="system">System</string>
 		<string name="system_image">System-image</string>
+		<string name="system_ext">System_EXT</string>
+		<string name="system_ext_image">System_EXT-image</string>
+		<string name="product">Product</string>
+		<string name="product_image">Product-image</string>
 		<string name="vendor">Vendor</string>
 		<string name="vendor_image">Vendor-image</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Cust-image</string>
+		<string name="modem_image">Modem-image</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Persist-image</string>
 		<string name="boot">Boot</string>
 		<string name="recovery">Recovery</string>
 		<string name="cache">Cache</string>
@@ -114,17 +123,6 @@
 		<string name="rebooting">Herstarten...</string>
 		<string name="swipe_reboot">Veeg om te herstarten</string>
 		<string name="swipe_reboot_s">   Herstarten</string>
-		<string name="reboot_install_app_hdr">TWRP-app installeren?</string>
-		<string name="reboot_install_app1">Wilt u de officiële TWRP-app installeren?</string>
-		<string name="reboot_install_app2">De app kan controleren of er een nieuwere versie van TWRP beschikaar is.</string>
-		<string name="reboot_install_app_prompt_install">Installatie TWRP-app aanbieden</string>
-		<string name="reboot_install_app_system">Installeren als System-app</string>
-		<string name="reboot_installing_app">App wordt geïnstalleerd...</string>
-		<string name="swipe_to_install_app">Veeg om TWRP-app te installeren</string>
-		<string name="uninstall_twrp_system_app">TWRP-app verwijderen van System</string>
-		<string name="uninstall_twrp_system_app_confirm">TWRP-app verwijderen van System?</string>
-		<string name="uninstalling_twrp_system_app">TWRP-app wordt verwijderd van System...</string>
-		<string name="uninstall_twrp_system_app_complete">TWRP-app verwijderd</string>
 		<string name="swipe_flash">Veeg om te installeren</string>
 		<string name="confirm_action">Actie bevestigen</string>
 		<string name="back_cancel">Klik op Terug om te annuleren.</string>
@@ -164,7 +162,7 @@
 		<string name="format_data_undo">Dit kan niet ongedaan worden gemaakt.</string>
 		<string name="format_data_complete">Formatteren van Data voltooid</string>
 		<!-- Translator note: the word "yes" must remain English! -->
-		<string name="yes_continue">Typ 'yes' om verder te gaan. Klik op Terug om te annuleren.</string>
+		<string name="yes_continue">Typ om verder te gaan: yes</string>
 		<string name="part_opt_hdr">Opties voor partitioneren: %tw_partition_name%</string>
 		<string name="sel_act_hdr">Actie selecteren</string>
 		<string name="file_sys_opt">Opties voor bestandssysteem</string>
@@ -382,8 +380,8 @@
 		<string name="sel_lang_btn">Taal selecteren</string>
 		<string name="set_language_btn">Taal instellen</string>
 		<string name="advanced_hdr">Geavanceerd</string>
-		<string name="copy_log_confirm">Logbestand naar SD-kaart kopiëren?</string>
-		<string name="copying_log" version="2">Log naar SD-kaart kopiëren...</string>
+		<string name="copy_log_confirm">Logbestand kopiëren?</string>
+		<string name="copying_log" version="2">Log kopiëren...</string>
 		<string name="copy_log_complete" version="2">Logbestand gekopieerd</string>
 		<string name="fix_context_btn">Contexten repareren</string>
 		<string name="part_sd_btn">SD-kaart partitioneren</string>
@@ -392,6 +390,7 @@
 		<string name="language_hdr">Taal</string>
 		<string name="terminal_btn">Terminal</string>
 		<string name="reload_theme_btn">Thema herladen</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">TWRP injecteren</string>
 		<string name="inject_twrp_confirm">TWRP opnieuw injecteren?</string>
 		<string name="injecting_twrp">TWRP opnieuw injecteren...</string>
@@ -411,6 +410,19 @@
 		<string name="partitioning_sd">SD-kaart wordt gepartitioneerd...</string>
 		<string name="partitioning_sd2">Dit duurt een paar minuten.</string>
 		<string name="part_sd_complete">Partitioneren voltooid</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_restore_btn">Oorspronkelijk bootimage herstellen</string>
+		<string name="dumlock_restore_confirm">Oorspronkelijk bootimage herstellen?</string>
+		<string name="dumlock_restoring">Oorspronkelijk bootimage wordt hersteld...</string>
+		<string name="dumlock_restore_complete">Oorspronkelijk bootimage hersteld</string>
+		<string name="dumlock_reflash_btn">Recovery opnieuw flashen</string>
+		<string name="dumlock_reflash_confirm">Recovery opnieuw naar boot flashen?</string>
+		<string name="dumlock_reflashing">Recovery wordt naar boot geflasht...</string>
+		<string name="dumlock_reflash_complete">Flashen recovery naar boot voltooid</string>
+		<string name="dumlock_install_btn">HTC Dumlock installeren</string>
+		<string name="dumlock_install_confirm">HTC Dumlock-bestanden in ROM installeren?</string>
+		<string name="dumlock_installing">HTC Dumlock wordt geïnstalleerd...</string>
+		<string name="dumlock_install_complete">Installatie HTC Dumlock voltooid</string>
 		<string name="swipe_to_unlock">Veeg om te ontgrendelen</string>
 		<string name="swipe_unlock">   Ontgrendelen</string>
 		<string name="fm_hdr">Bestandsbeheer</string>
@@ -671,6 +683,9 @@
 		<string name="digest_match" version="2">Digest klopt</string>
 		<string name="pid_signal">{1} proces geëindigd met signaal: {2}</string>
 		<string name="pid_error">{1} proces geëindigd met fout: {2}</string>
+		<string name="install_dumlock">HTC Dumlock wordt geïninstalleerd...</string>
+		<string name="dumlock_restore">Oorspronkelijke boot wordt hersteld...</string>
+		<string name="dumlock_reflash">Recovery wordt opnieuw naar boot geflasht...</string>
 		<string name="run_script">Script {1} wordt uitgevoerd...</string>
 		<string name="rename_stock">Oorspronkelijke recoverybestand hernoemd in /system om te voorkomen dat de ROM TWRP vervangt.</string>
 		<string name="split_backup">Back-upbestand wordt in meerdere archiefbestanden opgesplitst...</string>
@@ -712,7 +727,9 @@
 		<string name="include_kernel_log">Kernellog bijvoegen</string>
 		<string name="sha2_chk">SHA2 gebruiken voor hashen</string>
 		<string name="unable_set_boot_slot">Fout tijdens aanpassen opstartslot bootloader in {1}</string>
+		<string name="unmount_super_install">Ontkoppel Super vóór installatie zipbestand</string>
 		<string name="unmount_sys_install">Ontkoppel System vóór installatie zipbestand</string>
+		<string name="unmount_super">Super wordt ontkoppeld...</string>
 		<string name="unmount_system">System wordt ontkoppeld...</string>
 		<string name="unmount_system_err">Ontkoppelen System mislukt</string>
 		<string name="flash_ab_inactive">A/B zipbestand wordt geflasht naar inactieve slot: {1}</string>
@@ -724,6 +741,7 @@
 		<string name="enable_adb">ADB inschakelen</string>
 		<string name="enable_fastboot">Fastboot inschakelen</string>
 		<string name="fastboot_console_msg">In Fastboot modus...</string>
+		<string name="data_media_fbe_msg">TWRP kan geen /data/media maken op een FBE-apparaat. Start opnieuw op om het te maken.</string>
 		<!-- Android Rescue Party trigger -->
 		<string name="rescue_party0">Android Rescue Party trigger! Mogelijke oplossingen? Of:</string>
 		<string name="rescue_party1"> 1. Cachemappen wissen, en/of</string>

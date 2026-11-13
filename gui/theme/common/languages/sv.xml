@@ -8,9 +8,21 @@
 		<resource name="font_m" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="90" />
 		<resource name="font_s" type="fontoverride" filename="RobotoCondensed-Regular.ttf" scale="90" />
 		<resource name="fixed" type="fontoverride" filename="DroidSansMono.ttf" scale="100" />
-
 		<string name="system">System</string>
-		<string name="vendor">Leverantör</string>
+		<string name="system_image">System image</string>
+		<string name="system_ext">System_EXT</string>
+		<string name="system_ext_image">System_EXT image</string>
+		<string name="product">Product</string>
+		<string name="product_image">Product image</string>
+		<string name="vendor">Vendor</string>
+		<string name="vendor_image">Vendor image</string>
+		<string name="cust">Cust</string>
+		<string name="cust_image">Cust image</string>
+		<string name="modem_image">Modem image</string>
+		<string name="persist">Persist</string>
+		<string name="persist_image">Persist image</string>
+		<string name="boot">Boot</string>
+		<string name="recovery">Recovery</string>
 		<string name="cache">Cache</string>
 		<string name="data">Data</string>
 		<string name="sdcard">SD-kort</string>
@@ -141,11 +153,15 @@
 		<string name="file_manager_btn">Filhanterare</string>
 		<string name="language_hdr">Språk</string>
 		<string name="terminal_btn">Terminal</string>
+		<string name="dumlock_btn">HTC Dumlock</string>
 		<string name="inject_twrp_btn">Injicera TWRP</string>
 		<string name="part_sd_m">-</string>
 		<string name="part_sd_p">+</string>
 		<string name="file_system">Filsystem:</string>
 		<string name="swipe_part_sd_s">Partition</string>
+		<string name="dumlock_hdr">HTC Dumlock</string>
+		<string name="dumlock_install_btn">Installera HTC Dumlock</string>
+		<string name="dumlock_installing">Installerar HTC Dumlock...</string>
 		<string name="swipe_unlock">   Lås upp</string>
 		<string name="fm_hdr">Filhanterare</string>
 		<string name="fm_type_folder">Mapp</string>
